@@ -159,7 +159,8 @@ const TOPICS={
  Tech:['#2563eb','computing|technology'],Biography:['#9333ea','biography'],War:['#7f1d1d','military-and-warfare'],
  Geography:['#0369a1','geographical'],Food:['#be123c','food-and-drink'],Math:['#0f766e','mathematics'],
  Language:['#a21caf','linguistics|literature'],Art:['#db2777','visual-arts|architecture'],Music:['#ca8a04','music'],
- Medicine:['#0891b2','medicine-and-health'],Philosophy:['#6d28d9','philosophy-and-religion']};
+ Medicine:['#0891b2','medicine-and-health'],Philosophy:['#6d28d9','philosophy-and-religion'],
+ Business:['#047857','business-and-economics'],Minnesota:['#1e40af','q:Minnesota']};
 const SPECIAL={News:'#0f172a',Today:'#2340ff',Trending:'#e11d48','On this day':'#d97706'};
 const tc=t=>(TOPICS[t]&&TOPICS[t][0])||SPECIAL[t]||'#64748b';
 
@@ -184,12 +185,16 @@ let filter='All',view='feed',loading=false,failed=false,trail=[],current=null,sh
 
 /* ---------- feed sources ---------- */
 async function searchTopic(topic,n){
-  const at=topic&&TOPICS[topic]?` articletopic:${TOPICS[topic][1]}`:'';
+  const spec=topic&&TOPICS[topic]?TOPICS[topic][1]:'',kw=spec.startsWith('q:');
+  const at=!spec?'':kw?' '+spec.slice(2):` articletopic:${spec}`;
   const tries=[`hastemplate:"Good article"${at}`,`hastemplate:"Featured article"${at}`];
   if(at)tries.push(at.trim());
   for(const q of tries){
     try{
-      const j=await api({action:'query',generator:'search',gsrsearch:q,gsrnamespace:'0',gsrsort:'random',gsrlimit:String(n),...PAGEPROPS});
+      // keyword topics (e.g. Minnesota): stay relevant, but start at a random depth into the results
+      const order=kw?{gsroffset:String(Math.floor(Math.random()*(q.startsWith('hastemplate')?250:600)))}:{gsrsort:'random'};
+      let j=await api({action:'query',generator:'search',gsrsearch:q,gsrnamespace:'0',...order,gsrlimit:String(n),...PAGEPROPS});
+      if(kw&&!(j.query?.pages||[]).length)j=await api({action:'query',generator:'search',gsrsearch:q,gsrnamespace:'0',gsrlimit:String(n),...PAGEPROPS});
       const pages=(j.query?.pages||[]).filter(p=>p.extract&&p.extract.length>120);
       if(pages.length)return pages.map(p=>toPost(p,topic||guessTopic()));
     }catch(e){}

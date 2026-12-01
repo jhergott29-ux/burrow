@@ -21,7 +21,13 @@ FEEDS = [
     ("Ars Technica", "Tech", "https://feeds.arstechnica.com/arstechnica/index"),
     ("The Verge", "Tech", "https://www.theverge.com/rss/index.xml"),
     ("BBC News", "Business", "https://feeds.bbci.co.uk/news/business/rss.xml"),
-    ("MPR News", "Minnesota", "https://www.mprnews.org/feeds/latest"),
+    ("NPR", "Business", "https://feeds.npr.org/1006/rss.xml"),
+    ("The Guardian", "Business", "https://www.theguardian.com/business/rss"),
+    ("CNBC", "Business", "https://www.cnbc.com/id/100003114/device/rss/rss.html"),
+    ("MPR News", "Minnesota", "https://www.mprnews.org/feed/homepage"),
+    ("Minnesota Reformer", "Minnesota", "https://minnesotareformer.com/feed/"),
+    ("Sahan Journal", "Minnesota", "https://sahanjournal.com/feed/"),
+    ("Star Tribune", "Minnesota", "https://www.startribune.com/local/index.rss2"),
 ]
 PER_FEED = 15
 MAX_AGE_HOURS = 72
