@@ -303,7 +303,16 @@ async function todayFeed(){
     return out.filter(Boolean);
   }catch(e){return []}
 }
-function interleave(a,b){const o=[];let i=0,j=0;while(i<a.length||j<b.length){if(i<a.length)o.push(a[i++]);if(i<a.length)o.push(a[i++]);if(j<b.length)o.push(b[j++])}return o}
+// sprinkle Wikipedia's daily picks through the feed: one every few cards, never in a block at the top
+function interleave(daily,mix){const o=[];let i=0;mix.forEach((p,j)=>{if(i<daily.length&&j%3===1)o.push(daily[i++]);o.push(p)});while(i<daily.length)o.push(daily[i++]);return o}
+// daily picks (featured, trending, on this day) are shown once per day, then left out of refreshes
+const dayKey=()=>new Date().toDateString();
+function unseenToday(items){
+  const st=store.get('daily',{d:'',k:[]}),k=st.d===dayKey()?st.k:[];
+  const fresh=items.filter(p=>!k.includes(key(p)));
+  store.set('daily',{d:dayKey(),k:k.concat(fresh.map(key)).slice(-200)});
+  return shuffle(fresh);
+}
 async function loadMore(first){
   if(loading)return;loading=true;failed=false;render();
   try{
@@ -312,7 +321,7 @@ async function loadMore(first){
       const tops=pickTopics(2);
       const [dyk,odd,today,...top]=await Promise.all([dykBatch(share_n('Did you know',6)),unusualBatch(share_n('Unusual',3)),first?todayFeed():Promise.resolve([]),...tops.map(t=>searchTopic(t,3))]);
       const mix=shuffle([...dyk,...odd,...top.flat()]);
-      batch=first?interleave(today,mix):mix;
+      batch=first?interleave(unseenToday(today),mix):mix;
       if(!batch.length)batch=await randomFallback(12);
     }else if(filter==='Did you know')batch=await dykBatch(10);
     else if(filter==='Unusual')batch=await unusualBatch(10);
