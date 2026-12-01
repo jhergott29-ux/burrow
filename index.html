@@ -86,6 +86,9 @@ main{max-width:680px;margin:0 auto;padding:12px 10px calc(60px + var(--sb))}
 .trail .here{color:var(--ink);font-weight:600}
 article{max-width:720px;margin:0 auto;padding:8px 18px calc(40px + var(--sb))}
 article h1{font:600 clamp(30px,7vw,42px)/1.08 "Newsreader",Georgia,serif;margin:10px 0 6px;text-wrap:balance}
+.hook{font:italic 500 20px/1.4 "Newsreader",Georgia,serif;margin:0 0 10px;padding-left:12px;border-left:3px solid var(--t)}
+#toast{position:fixed;left:50%;bottom:calc(24px + var(--sb));transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:22px;font-weight:600;font-size:14px;z-index:20;transition:.25s;pointer-events:none}
+#toast.on{opacity:1;transform:translate(-50%,0)}
 .dek{font-size:15px;color:var(--mute);margin:0 0 14px}
 .hero{width:100%;max-height:340px;object-fit:cover;border-radius:12px;margin:6px 0 10px}
 .w{font:400 18px/1.62 "Newsreader",Georgia,serif;overflow-wrap:break-word}
@@ -136,11 +139,13 @@ article h1{font:600 clamp(30px,7vw,42px)/1.08 "Newsreader",Georgia,serif;margin:
 </header>
 <div id="ptr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg></div>
 <main id="main"></main>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <div id="reader" role="dialog" aria-modal="true" aria-label="Article">
   <div class="rbar"><div class="rbar-in">
     <button class="ico" id="rBack" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
     <div class="depth" id="rDepth"></div>
+    <button class="ico" id="rShare" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7.5 7.5L12 3l4.5 4.5"/><path d="M5 11v8.5A1.5 1.5 0 006.5 21h11a1.5 1.5 0 001.5-1.5V11"/></svg></button>
     <button class="ico" id="rSave" aria-label="Save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button>
     <button class="ico" id="rClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div></div>
@@ -161,7 +166,7 @@ const TOPICS={
  Language:['#a21caf','linguistics|literature'],Art:['#db2777','visual-arts|architecture'],Music:['#ca8a04','music'],
  Medicine:['#0891b2','medicine-and-health'],Philosophy:['#6d28d9','philosophy-and-religion'],
  Business:['#047857','business-and-economics'],Minnesota:['#1e40af','q:Minnesota']};
-const SPECIAL={News:'#0f172a',Today:'#2340ff',Trending:'#e11d48','On this day':'#d97706'};
+const SPECIAL={'Did you know':'#ea580c',Unusual:'#7c3aed',Shared:'#2340ff',News:'#0f172a',Today:'#2340ff',Trending:'#e11d48','On this day':'#d97706'};
 const tc=t=>(TOPICS[t]&&TOPICS[t][0])||SPECIAL[t]||'#64748b';
 
 const $=s=>document.querySelector(s);
@@ -206,6 +211,79 @@ async function randomFallback(n){
   const j=await api({action:'query',generator:'random',grnnamespace:'0',grnlimit:String(n),...PAGEPROPS});
   return (j.query?.pages||[]).filter(p=>p.extract&&p.extract.length>200).map(p=>toPost(p,'Random'));
 }
+/* ---- peak-interest sources ---- */
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const wikiTitle=a=>{const h=a.getAttribute('href')||'';return h.startsWith('/wiki/')?decodeURIComponent(h.slice(6).split('#')[0]).replace(/_/g,' '):''};
+function cleanHook(t){
+  t=String(t).replace(/\s+/g,' ').replace(/^\s*\.\.\.\s*(that\s+)?/i,'')
+   .replace(/\s*\((?:[^()]*?(?:pictured|shown|illustrated|depicted|example)[^()]*)\)/gi,'').replace(/\?\s*$/,'').trim();
+  if(/^[a-z]/.test(t)&&!/^[a-z][A-Z]/.test(t))t=t[0].toUpperCase()+t.slice(1);
+  return t;
+}
+async function parsePage(page){const j=await api({action:'parse',page,prop:'text',disableeditsection:'1'});return new DOMParser().parseFromString(j.parse.text,'text/html')}
+// Wikipedia's own ranking of the most-clicked "Did you know" hooks each month
+async function dykLeaders(y,m){
+  const doc=await parsePage(`Wikipedia:Did you know/Statistics/Monthly DYK pageview leaders/${y}/${m}`),out=[];
+  doc.querySelectorAll('tr').forEach(tr=>{
+    const cells=[...tr.cells],hc=cells.find(c=>/^\s*\.\.\.\s*that/i.test(c.textContent));if(!hc)return;
+    const a=(cells[0]&&cells[0].querySelector('a[href^="/wiki/"]'))||hc.querySelector('b a[href^="/wiki/"]');
+    const t=a&&wikiTitle(a);if(t&&!NS.test(t.replace(/ /g,'_')))out.push({title:t,hook:cleanHook(hc.textContent),tag:`Top-clicked fact · ${m.slice(0,3)} ${y}`});
+  });
+  return out.slice(0,40);
+}
+// fallback: every hook that ran on the Main Page that month
+async function dykArchive(y,m){
+  const doc=await parsePage(`Wikipedia:Recent additions/${y}/${m}`),out=[];
+  doc.querySelectorAll('li').forEach(li=>{
+    if(!/^\s*\.\.\.\s*that/i.test(li.textContent))return;
+    const a=li.querySelector('b a[href^="/wiki/"]'),t=a&&wikiTitle(a);
+    if(t&&!NS.test(t.replace(/ /g,'_')))out.push({title:t,hook:cleanHook(li.textContent),tag:`Did you know · ${m.slice(0,3)} ${y}`});
+  });
+  return out;
+}
+async function summaries(titles){
+  if(!titles.length)return {};
+  const j=await api({action:'query',titles:titles.slice(0,20).join('|'),redirects:'1',...PAGEPROPS});
+  const map={};(j.query?.normalized||[]).forEach(n=>map[n.from]=n.to);(j.query?.redirects||[]).forEach(r=>map[r.from]=r.to);
+  const final=t=>{let x=t,g=0;while(map[x]&&g++<4)x=map[x];return x};
+  const pages={};(j.query?.pages||[]).forEach(p=>{if(!p.missing)pages[p.title]=p});
+  const out={};titles.forEach(t=>{const p=pages[final(t)];if(p)out[t]=p});return out;
+}
+const pick=(arr,n)=>{const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,n)};
+async function dykBatch(n){
+  let hooks=[];
+  for(let tries=0;tries<4&&hooks.length<n*2;tries++){
+    const y=2016+Math.floor(Math.random()*10),m=MONTHS[Math.floor(Math.random()*12)];
+    if(new Date(`${m} 1, ${y}`)>new Date(Date.now()-45*864e5))continue;
+    let got=await dykLeaders(y,m).catch(()=>[]);
+    if(got.length<5)got=got.concat(await dykArchive(y,m).catch(()=>[]));
+    hooks=hooks.concat(got.filter(h=>!seen.has(h.title.toLowerCase())));
+  }
+  const uniq=[...new Map(hooks.map(h=>[h.title.toLowerCase(),h])).values()];
+  const chosen=pick(uniq,n),sm=await summaries(chosen.map(h=>h.title)).catch(()=>({}));
+  return chosen.filter(h=>sm[h.title]).map(h=>{const p=toPost(sm[h.title],'Did you know');p.headline=h.hook;p.tag=h.tag;return p});
+}
+// Wikipedia editors' own list of their weirdest articles
+async function unusualList(){
+  const c=store.get('unusual',null);if(c&&Date.now()-c.t<7*864e5&&c.list.length>100)return c.list;
+  const titles=['Wikipedia:Unusual articles'];
+  try{const sp=await api({action:'query',list:'allpages',apnamespace:'4',apprefix:'Unusual articles/',aplimit:'50'});(sp.query?.allpages||[]).forEach(p=>titles.push(p.title))}catch(e){}
+  const list=new Set();let cont={};
+  for(let i=0;i<12;i++){
+    const j=await api({action:'query',prop:'links',titles:titles.join('|'),plnamespace:'0',pllimit:'max',...cont});
+    (j.query?.pages||[]).forEach(pg=>(pg.links||[]).forEach(l=>list.add(l.title)));
+    if(!j.continue)break;cont={plcontinue:j.continue.plcontinue,continue:j.continue.continue};
+  }
+  const arr=[...list];if(arr.length>100)store.set('unusual',{t:Date.now(),list:arr});return arr;
+}
+async function unusualBatch(n){
+  const list=(await unusualList().catch(()=>[])).filter(t=>!seen.has(t.toLowerCase()));
+  const chosen=pick(list,n+4),sm=await summaries(chosen).catch(()=>({}));
+  return chosen.map(t=>sm[t]).filter(p=>p&&p.extract&&p.extract.length>80).slice(0,n).map(p=>{const x=toPost(p,'Unusual');x.tag='Officially weird';return x});
+}
+const shuffle=a=>pick(a,a.length);
+const share_n=(src,base)=>Math.max(0,Math.min(base+2,Math.round(base+(taste[src]||0)*0.7)));
+
 function pickTopics(k){
   const names=Object.keys(TOPICS);
   const w=names.map(t=>Math.max(0.15,1+(taste[t]||0)*0.6));
@@ -231,13 +309,15 @@ async function loadMore(first){
   try{
     let batch=[];
     if(filter==='All'){
-      const tops=pickTopics(3);
-      const res=await Promise.all([...tops.map(t=>searchTopic(t,4)),first?todayFeed():Promise.resolve([])]);
-      const topical=res.slice(0,-1).flat().sort(()=>Math.random()-.5);
-      batch=first?interleave(res.at(-1),topical):topical;
+      const tops=pickTopics(2);
+      const [dyk,odd,today,...top]=await Promise.all([dykBatch(share_n('Did you know',6)),unusualBatch(share_n('Unusual',3)),first?todayFeed():Promise.resolve([]),...tops.map(t=>searchTopic(t,3))]);
+      const mix=shuffle([...dyk,...odd,...top.flat()]);
+      batch=first?interleave(today,mix):mix;
       if(!batch.length)batch=await randomFallback(12);
-    }else batch=await searchTopic(filter,10);
-    const fresh=batch.filter(p=>p&&!seen.has(key(p)));fresh.forEach(p=>seen.add(key(p)));
+    }else if(filter==='Did you know')batch=await dykBatch(10);
+    else if(filter==='Unusual')batch=await unusualBatch(10);
+    else batch=await searchTopic(filter,10);
+    const fresh=[];for(const p of batch){if(p&&!seen.has(key(p))){seen.add(key(p));fresh.push(p)}}
     feed=feed.concat(fresh);
     if(!fresh.length&&!batch.length)failed=true;
   }catch(e){failed=true}
@@ -247,13 +327,14 @@ async function loadMore(first){
 /* ---------- rendering ---------- */
 const ICON={up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 4l7 8h-4v8H9v-8H5z"/></svg>',
  down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 20l7-8h-4V4H9v8H5z"/></svg>',
+ share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7.5 7.5L12 3l4.5 4.5"/><path d="M5 11v8.5A1.5 1.5 0 006.5 21h11a1.5 1.5 0 001.5-1.5V11"/></svg>',
  save:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>',
  dig:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>',
  ext:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg>'};
 function chips(){
   if(view==='news'){const cats=['All',...new Set((news?.items||[]).map(i=>i.cat).filter(Boolean))];
     $('#chips').innerHTML=cats.map(c=>`<button class="chip${c===newsCat?' on':''}" data-n="${esc(c)}">${esc(c)}</button>`).join('');return}
-  $('#chips').innerHTML=['All',...Object.keys(TOPICS)].map(t=>`<button class="chip${t===filter?' on':''}" data-t="${esc(t)}">${t==='All'?'All':'r/'+esc(t)}</button>`).join('')}
+  $('#chips').innerHTML=['All','Did you know','Unusual',...Object.keys(TOPICS)].map(t=>`<button class="chip${t===filter?' on':''}" data-t="${esc(t)}">${t==='All'?'All':'r/'+esc(t)}</button>`).join('')}
 function postHTML(p,i){
   const k=key(p),v=votes[k]||0,isS=saved.some(s=>key(s)===k),r=readSet.has(k);
   return `<div class="post${r?' read':''}" style="--t:${tc(p.topic)}">
@@ -261,11 +342,12 @@ function postHTML(p,i){
    <button class="vbtn down${v===-1?' on':''}" data-a="down" data-i="${i}" aria-label="Less like this">${ICON.down}</button></div>
    <div style="flex:1"><button class="body" data-a="open" data-i="${i}">
     <div class="meta"><span class="sub"><span class="dot"></span>r/${esc(p.topic)}</span>${p.tag?`<span>· ${esc(p.tag.length>90?p.tag.slice(0,88)+'…':p.tag)}</span>`:''}${r?'<span>· read</span>':''}</div>
-    <h2>${esc(p.title)}</h2>${p.desc?`<div class="desc">${esc(p.desc)}</div>`:''}
+    <h2>${esc(p.headline||p.title)}</h2>${p.headline?`<div class="desc">${esc(p.title)}${p.desc?' · '+esc(p.desc):''}</div>`:p.desc?`<div class="desc">${esc(p.desc)}</div>`:''}
     ${p.img?`<img class="thumb" src="${esc(p.img)}" alt="" loading="lazy">`:''}
     <p class="ex">${esc(p.extract)}</p></button>
     <div class="acts"><button class="act" data-a="open" data-i="${i}">${ICON.dig}Dig in</button>
     <button class="act${isS?' on':''}" data-a="save" data-i="${i}">${ICON.save}${isS?'Saved':'Save'}</button>
+    <button class="act" data-a="share" data-i="${i}">${ICON.share}Share</button>
     <a class="act" href="${wikiUrl(p.title)}" target="_blank" rel="noopener">${ICON.ext}Wikipedia</a></div>
    </div></div>`;
 }
@@ -313,7 +395,7 @@ function renderNews(){
    (shownNews.map((n,i)=>`<div class="post news" style="--t:${srcColor(n.src)}"><div style="flex:1">
     <a class="body" href="${esc(safeUrl(n.u))}" target="_blank" rel="noopener"><div class="meta"><span class="sub"><span class="dot"></span>${esc(n.src)}</span><span>· ${esc(n.cat)}</span><span>· ${ago(n.ts)}</span></div>
     <h2>${esc(n.t)}</h2>${n.img&&safeUrl(n.img)!=='#'?`<img class="thumb" src="${esc(n.img)}" alt="" loading="lazy">`:''}${n.s?`<p class="ex">${esc(n.s)}</p>`:''}</a>
-    <div class="acts"><a class="act" href="${esc(safeUrl(n.u))}" target="_blank" rel="noopener">${ICON.ext}Read at ${esc(n.src)}</a><button class="act" data-bg="${i}">${ICON.dig}Background</button></div>
+    <div class="acts"><button class="act" data-ns="${i}">${ICON.share}Share</button><a class="act" href="${esc(safeUrl(n.u))}" target="_blank" rel="noopener">${ICON.ext}Read at ${esc(n.src)}</a><button class="act" data-bg="${i}">${ICON.dig}Background</button></div>
    </div></div>`).join('')||'<div class="empty">No stories in this section right now.</div>');
 }
 async function background(n,btn){
@@ -371,6 +453,7 @@ function markRead(p){readSet.add(key(p));store.set('read',[...readSet].slice(-80
 function closeReader(){$('#reader').classList.remove('open');document.body.style.overflow='';trail=[];current=null;render()}
 function stepBack(){if(trail.length){current=trail.pop();paintReader()}else closeReader()}
 let reqId=0;
+const dek=p=>(p.headline?`<p class="hook">${esc(p.headline)}</p>`:'')+(p.desc?`<p class="dek">${esc(p.desc)}</p>`:'');
 async function paintReader(){
   const p=current,k=key(p),d=trail.length,id=++reqId;
   $('#rDepth').textContent=d?`${d+1} holes deep`:'r/'+p.topic;
@@ -378,7 +461,7 @@ async function paintReader(){
   $('#rTrail').innerHTML=d?trail.map((t,i)=>`<button data-tr="${i}">${esc(short(t.title))}</button><span>›</span>`).join('')+`<span class="here">${esc(short(p.title))}</span>`:'';
   $('#reader').scrollTop=0;
   $('#rBody').innerHTML=`<div class="meta" style="--t:${tc(p.topic)}"><span class="sub"><span class="dot"></span>r/${esc(p.topic||'Wikipedia')}</span></div>
-   <h1>${esc(p.title)}</h1>${p.desc?`<p class="dek">${esc(p.desc)}</p>`:''}<div class="rsk"><div></div><div style="width:92%"></div><div style="width:80%"></div><div></div><div style="width:70%"></div></div>`;
+   <h1>${esc(p.title)}</h1>${dek(p)}<div class="rsk"><div></div><div style="width:92%"></div><div style="width:80%"></div><div></div><div style="width:70%"></div></div>`;
   try{
     const j=await api({action:'parse',page:p.title,prop:'text|displaytitle',redirects:'1',disableeditsection:'1',disabletoc:'1'});
     if(id!==reqId)return;
@@ -387,7 +470,7 @@ async function paintReader(){
     const body=clean(j.parse.text);
     const hasInfoImg=/class="[^"]*infobox/.test(j.parse.text);
     $('#rBody').innerHTML=`<div class="meta" style="--t:${tc(p.topic)}"><span class="sub"><span class="dot"></span>r/${esc(p.topic||'Wikipedia')}</span></div>
-     <h1>${esc(realTitle)}</h1>${p.desc?`<p class="dek">${esc(p.desc)}</p>`:''}
+     <h1>${esc(realTitle)}</h1>${dek(p)}
      ${p.img&&!hasInfoImg?`<img class="hero" src="${esc(p.img)}" alt="">`:''}
      <div class="w">${body}</div>
      <div class="holes" id="holes"><h3>Keep digging</h3><div class="rsk"><div></div><div></div></div></div>
@@ -421,19 +504,22 @@ $('#tNews').onclick=()=>{view='news';window.scrollTo({top:0});render();if(!news|
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&view==='news'&&Date.now()-newsAt>10*60000)loadNews()});
 $('#main').addEventListener('click',e=>{
   if(e.target.closest('#newsRefresh')){loadNews();return}
+  const ns=e.target.closest('[data-ns]');if(ns){const n=shownNews[+ns.dataset.ns];if(n)shareLink(n.t,safeUrl(n.u));return}
   const bg=e.target.closest('[data-bg]');if(bg){background(shownNews[+bg.dataset.bg],bg);return}
   if(e.target.closest('#moreBtn')){loadMore(!feed.length);return}
   const b=e.target.closest('[data-a]');if(!b)return;
   const p=shown[+b.dataset.i];if(!p)return;const k=key(p),a=b.dataset.a;
   if(a==='open')openReader(p);
   if(a==='save'){toggleSave(p);render()}
+  if(a==='share')sharePost(p)
   if(a==='up'||a==='down'){
     const val=a==='up'?1:-1,old=votes[k]||0,nv=old===val?0:val;
-    if(TOPICS[p.topic]){taste[p.topic]=(taste[p.topic]||0)-old+nv;store.set('taste',taste)}
+    if(TOPICS[p.topic]||p.topic==='Did you know'||p.topic==='Unusual'){taste[p.topic]=(taste[p.topic]||0)-old+nv;store.set('taste',taste)}
     if(nv)votes[k]=nv;else delete votes[k];store.set('votes',votes);render();
   }
 });
-function toggleSave(p){const k=key(p),i=saved.findIndex(s=>key(s)===k);if(i>=0)saved.splice(i,1);else saved.push({title:p.title,desc:p.desc||'',extract:p.extract||'',img:p.img||'',topic:p.topic||'Wikipedia'});store.set('saved',saved)}
+function toggleSave(p){const k=key(p),i=saved.findIndex(s=>key(s)===k);if(i>=0)saved.splice(i,1);else saved.push({title:p.title,headline:p.headline||'',tag:p.tag||'',desc:p.desc||'',extract:p.extract||'',img:p.img||'',topic:p.topic||'Wikipedia'});store.set('saved',saved)}
+$('#rShare').onclick=()=>{if(current)sharePost(current)};
 $('#rSave').onclick=()=>{if(!current)return;toggleSave(current);$('#rSave').classList.toggle('on',saved.some(s=>key(s)===key(current)))};
 $('#rBack').onclick=()=>{try{history.back()}catch(e){stepBack()}};
 $('#rClose').onclick=()=>{const n=trail.length+1;closeReader();try{history.go(-n)}catch(e){}};
@@ -501,7 +587,19 @@ async function endPull(){
 }
 document.addEventListener('touchend',endPull);document.addEventListener('touchcancel',endPull);
 
+/* ---------- share ---------- */
+let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2200)}
+async function shareLink(text,url){
+  try{if(navigator.share){await navigator.share({title:text,text,url});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(text+'\n'+url);toast('Link copied')}catch(e){toast('Couldn’t share')}
+}
+function sharePost(p){
+  const url=location.origin+location.pathname+'?a='+encodeURIComponent(p.title);
+  shareLink(p.headline?`Did you know… ${p.headline}?`:p.title+(p.desc?' — '+p.desc:''),url);
+}
 render();loadMore(true);
+// opening a shared link goes straight to that article
+try{const a=new URLSearchParams(location.search).get('a');if(a){history.replaceState(null,'',location.pathname);openReader({title:a.slice(0,250),topic:'Shared',desc:'',extract:'',img:''})}}catch(e){}
 }
 </script>
 </body>
