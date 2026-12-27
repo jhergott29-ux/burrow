@@ -28,7 +28,6 @@ FEEDS = [
     ("IEEE Spectrum", "Engineering", "https://spectrum.ieee.org/feeds/feed.rss"),
     ("MIT News", "Engineering", "https://news.mit.edu/rss/school/engineering"),
     ("Hackaday", "Engineering", "https://hackaday.com/feed/"),
-    ("The Robot Report", "Engineering", "https://www.therobotreport.com/feed/"),
     ("Manufacturing Dive", "Engineering", "https://www.manufacturingdive.com/feeds/news/"),
     ("Outdoor Life", "Outdoors", "https://www.outdoorlife.com/feed/"),
     ("Field & Stream", "Outdoors", "https://www.fieldandstream.com/feed"),
