@@ -10,16 +10,11 @@ from email.utils import parsedate_to_datetime
 from datetime import datetime
 
 FEEDS = [
+    # Daily news
     ("NPR", "Top stories", "https://feeds.npr.org/1001/rss.xml"),
     ("BBC News", "World", "https://feeds.bbci.co.uk/news/world/rss.xml"),
     ("The Guardian", "World", "https://www.theguardian.com/world/rss"),
     ("PBS NewsHour", "US", "https://www.pbs.org/newshour/feeds/rss/headlines"),
-    ("NPR", "Science", "https://feeds.npr.org/1007/rss.xml"),
-    ("BBC News", "Science", "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml"),
-    ("Quanta Magazine", "Science", "https://www.quantamagazine.org/feed/"),
-    ("NASA", "Space", "https://www.nasa.gov/news-release/feed/"),
-    ("Ars Technica", "Tech", "https://feeds.arstechnica.com/arstechnica/index"),
-    ("The Verge", "Tech", "https://www.theverge.com/rss/index.xml"),
     ("BBC News", "Business", "https://feeds.bbci.co.uk/news/business/rss.xml"),
     ("NPR", "Business", "https://feeds.npr.org/1006/rss.xml"),
     ("The Guardian", "Business", "https://www.theguardian.com/business/rss"),
@@ -28,9 +23,49 @@ FEEDS = [
     ("Minnesota Reformer", "Minnesota", "https://minnesotareformer.com/feed/"),
     ("Sahan Journal", "Minnesota", "https://sahanjournal.com/feed/"),
     ("Star Tribune", "Minnesota", "https://www.startribune.com/local/index.rss2"),
+    ("MinnPost", "Minnesota", "https://www.minnpost.com/feed/"),
+    # Interests
+    ("IEEE Spectrum", "Engineering", "https://spectrum.ieee.org/feeds/feed.rss"),
+    ("MIT News", "Engineering", "https://news.mit.edu/rss/school/engineering"),
+    ("Hackaday", "Engineering", "https://hackaday.com/feed/"),
+    ("The Robot Report", "Engineering", "https://www.therobotreport.com/feed/"),
+    ("Manufacturing Dive", "Engineering", "https://www.manufacturingdive.com/feeds/news/"),
+    ("Outdoor Life", "Outdoors", "https://www.outdoorlife.com/feed/"),
+    ("Field & Stream", "Outdoors", "https://www.fieldandstream.com/feed"),
+    ("Outside", "Outdoors", "https://www.outsideonline.com/feed/"),
+    ("MeatEater", "Outdoors", "https://www.themeateater.com/feed"),
+    ("SnowGoer", "Outdoors", "https://snowgoer.com/feed/"),
+    ("MidWest Outdoors", "Outdoors", "https://midwestoutdoors.com/feed/"),
+    ("NPR", "Science", "https://feeds.npr.org/1007/rss.xml"),
+    ("BBC News", "Science", "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml"),
+    ("Quanta Magazine", "Science", "https://www.quantamagazine.org/feed/"),
+    ("Ars Technica", "Science", "https://feeds.arstechnica.com/arstechnica/science"),
+    ("NASA", "Space", "https://www.nasa.gov/news-release/feed/"),
+    ("SpaceNews", "Space", "https://spacenews.com/feed/"),
+    ("Ars Technica", "Space", "https://arstechnica.com/space/feed/"),
+    ("Ars Technica", "Tech", "https://feeds.arstechnica.com/arstechnica/index"),
+    ("The Verge", "Tech", "https://www.theverge.com/rss/index.xml"),
+    ("MIT Technology Review", "Tech", "https://www.technologyreview.com/feed/"),
+    ("Yale Environment 360", "Nature", "https://e360.yale.edu/feed.xml"),
+    ("The Guardian", "Nature", "https://www.theguardian.com/environment/wildlife/rss"),
+    ("Smithsonian", "History", "https://www.smithsonianmag.com/rss/history/"),
+    ("The Guardian", "History", "https://www.theguardian.com/science/archaeology/rss"),
+    ("NPR", "Music", "https://feeds.npr.org/1039/rss.xml"),
+    ("Ultimate Classic Rock", "Music", "https://ultimateclassicrock.com/feed/"),
+    ("The Guardian", "Music", "https://www.theguardian.com/music/rss"),
+    ("Flying", "Aviation", "https://www.flyingmag.com/feed/"),
+    ("AVweb", "Aviation", "https://avweb.com/feed/"),
+    ("NPR", "Food", "https://feeds.npr.org/1053/rss.xml"),
+    ("The Guardian", "Food", "https://www.theguardian.com/food/rss"),
+    ("NPR", "Health", "https://feeds.npr.org/1128/rss.xml"),
+    ("STAT", "Health", "https://www.statnews.com/feed/"),
+    ("ArchDaily", "Art & design", "https://www.archdaily.com/feed"),
+    ("The Guardian", "Art & design", "https://www.theguardian.com/artanddesign/rss"),
 ]
-PER_FEED = 15
-MAX_AGE_HOURS = 72
+PER_FEED = 12
+# Breaking news goes stale fast. Features and interest pieces stay good for longer.
+FAST = {"Top stories", "World", "US", "Business", "Minnesota"}
+MAX_AGE_HOURS, MAX_AGE_HOURS_SLOW = 72, 14 * 24
 
 MEDIA = "{http://search.yahoo.com/mrss/}"
 ATOM = "{http://www.w3.org/2005/Atom}"
@@ -41,7 +76,7 @@ def text(el):
     return (el.text or "").strip() if el is not None else ""
 
 
-def clean(s, limit=300):
+def clean(s, limit=240):
     s = html.unescape(re.sub(r"<[^>]+>", " ", s or ""))
     s = re.sub(r"\s+", " ", s).strip()
     return s if len(s) <= limit else s[: limit - 1].rsplit(" ", 1)[0] + "…"
@@ -107,8 +142,7 @@ def parse(root, src, cat):
 
 
 def main():
-    items, seen = [], set()
-    cutoff = time.time() - MAX_AGE_HOURS * 3600
+    items, seen, now = [], set(), time.time()
     for src, cat, url in FEEDS:
         try:
             got = parse(fetch(url), src, cat)
@@ -116,6 +150,7 @@ def main():
         except Exception as e:
             print(f"FAIL {src} / {cat}: {e}")
             continue
+        cutoff = now - (MAX_AGE_HOURS if cat in FAST else MAX_AGE_HOURS_SLOW) * 3600
         for i in got:
             k = i["u"].split("?")[0]
             if k not in seen and i["ts"] >= cutoff:
