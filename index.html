@@ -92,7 +92,7 @@ main{max-width:680px;margin:0 auto;padding:12px 10px calc(60px + var(--sb))}
 .sec>h2{font-size:18px;line-height:1.25;margin:0}.sec>.sub2{margin:2px 0 12px;color:var(--mute);font-size:14px}
 .sec .big{margin-top:4px}.sec .refresh{min-height:44px;border-radius:22px;font-size:14px}
 .btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.deck{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -10px 10px;padding:0 10px;overscroll-behavior-x:contain}
+.deck{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -16px 12px;padding:0 16px;scroll-padding:0 16px;overscroll-behavior-x:contain}
 .deck::-webkit-scrollbar{display:none}
 .idea{flex:0 0 calc(100% - 26px);scroll-snap-align:center;min-height:330px;border-radius:18px;padding:22px 20px 18px;display:flex;flex-direction:column;background:light-dark(#1d2a6b,#1a2350);color:#f3f4ff}
 .idea.c1{background:light-dark(#14513f,#103c30)}.idea.c2{background:light-dark(#6b2a1d,#4d2118)}.idea.c3{background:light-dark(#3f2a63,#2f2049)}
@@ -410,7 +410,7 @@ const keep=()=>store.set('today',day);
 const doneCount=()=>[day.idea,day.say,day.dig!==0,day.line!==0].filter(Boolean).length;
 function streak(){const s=new Set(store.get('ideaDays',[]));let d=localDay(),n=0;if(!s.has(d))d--;while(s.has(d)){n++;d--}return n}
 function headHTML(){const n=streak(),c=doneCount();
-  return `<div><h1>${new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</h1><p>${c===4?'All done for today':n>1?n+' days in a row':'About five minutes, then you’re done'}</p></div>
+  return `<div><h1>${new Date().toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'})}</h1><p>${c===4?'All done for today':n>1?n+' days in a row':'About five minutes'}</p></div>
    <div class="pips" role="img" aria-label="${c} of 4 done">${[day.idea,day.say,day.dig!==0,day.line!==0].map(x=>`<i class="${x?'on':''}"></i>`).join('')}</div>`}
 function ideaDone(){
   if(day.idea)return;day.idea=true;keep();
@@ -461,14 +461,14 @@ function renderDaily(){
     <div class="idea c1"><p class="lab">In real life</p><p>${esc(x.life)}</p></div>
     <div class="idea c2"><p class="lab">The pushback</p><p>${esc(x.push)}</p></div>
     <div class="idea c3"><p class="lab">Sit with this</p><p class="q">${esc(x.ask)}</p></div></div>
-    <div class="btns"><button class="refresh" data-d="next" id="nextBtn">Next card</button><button class="act" data-d="listen" id="listenBtn">Listen</button><button class="act${sv?' on':''}" data-d="save">${ICON.save}${sv?'Saved':'Save'}</button><button class="act" data-d="wiki">Read more</button></div></section>
+    <div class="btns"><button class="refresh" data-d="next" id="nextBtn">Next 1/4</button><button class="act" data-d="listen" id="listenBtn">Listen</button><button class="act${sv?' on':''}" data-d="save">${ICON.save}${sv?'Saved':'Save'}</button><button class="act" data-d="wiki">Read more</button></div></section>
    <section class="sec" id="dsay">${sayHTML(t)}</section><section class="sec" id="ddig">${digHTML(t.dig)}</section><section class="sec" id="dline">${lineHTML()}</section>
    <section class="sec" id="dlong"></section><div id="dend">${endHTML()}</div>`;
   const dk=$('#deck');if(deckAt)dk.scrollLeft=deckAt*(dk.firstElementChild.offsetWidth+10);
   dk.addEventListener('scroll',()=>{const i=Math.round(dk.scrollLeft/(dk.firstElementChild.offsetWidth+10));if(i!==deckAt){deckAt=i;paintNext()}if(i===3)ideaDone()},{passive:true});
   paintNext();paintLong();
 }
-function paintNext(){const b=$('#nextBtn');if(b)b.textContent=deckAt>=3?'Back to the start':`Next card (${deckAt+1} of 4)`}
+function paintNext(){const b=$('#nextBtn');if(b)b.textContent=deckAt>=3?'Start over':`Next ${deckAt+1}/4`}
 async function loadBank(){try{const r=await fetch('daily.json');if(!r.ok)throw 0;bank=await r.json()}catch(e){bankErr=true}if(view==='daily')render()}
 const norm=t=>String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/^\s*(the|a|an)\s+/,'').replace(/[^a-z0-9]/g,'');
 function near1(a,b){// allow one slipped letter in longer answers
