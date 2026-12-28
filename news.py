@@ -19,6 +19,16 @@ FEEDS = [
     ("NPR", "Business", "https://feeds.npr.org/1006/rss.xml"),
     ("The Guardian", "Business", "https://www.theguardian.com/business/rss"),
     ("CNBC", "Business", "https://www.cnbc.com/id/100003114/device/rss/rss.html"),
+    ("Star Tribune", "Business", "https://www.startribune.com/business/index.rss2"),
+    ("Harvard Business Review", "Business", "http://feeds.hbr.org/harvardbusiness"),
+    ("Fortune", "Business", "https://fortune.com/feed/"),
+    ("CNBC", "Finance", "https://www.cnbc.com/id/10000664/device/rss/rss.html"),
+    ("CNBC Personal Finance", "Finance", "https://www.cnbc.com/id/21324812/device/rss/rss.html"),
+    ("MarketWatch", "Finance", "https://feeds.content.dowjones.io/public/rss/mw_topstories"),
+    ("NPR", "Finance", "https://feeds.npr.org/1017/rss.xml"),
+    ("The Guardian", "Finance", "https://www.theguardian.com/money/rss"),
+    ("A Wealth of Common Sense", "Finance", "https://awealthofcommonsense.com/feed/"),
+    ("Of Dollars and Data", "Finance", "https://ofdollarsanddata.com/feed/"),
     ("MPR News", "Minnesota", "https://www.mprnews.org/feed/homepage"),
     ("Minnesota Reformer", "Minnesota", "https://minnesotareformer.com/feed/"),
     ("Sahan Journal", "Minnesota", "https://sahanjournal.com/feed/"),
@@ -35,6 +45,11 @@ FEEDS = [
     ("MeatEater", "Outdoors", "https://www.themeateater.com/feed"),
     ("SnowGoer", "Outdoors", "https://snowgoer.com/feed/"),
     ("MidWest Outdoors", "Outdoors", "https://midwestoutdoors.com/feed/"),
+    ("Aeon", "Philosophy", "https://aeon.co/feed.rss"),
+    ("Psyche", "Philosophy", "https://psyche.co/feed"),
+    ("1000-Word Philosophy", "Philosophy", "https://1000wordphilosophy.com/feed/"),
+    ("The Marginalian", "Philosophy", "https://www.themarginalian.org/feed/"),
+    ("Daily Nous", "Philosophy", "https://dailynous.com/feed/"),
     ("NPR", "Science", "https://feeds.npr.org/1007/rss.xml"),
     ("BBC News", "Science", "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml"),
     ("Quanta Magazine", "Science", "https://www.quantamagazine.org/feed/"),
@@ -63,8 +78,9 @@ FEEDS = [
 ]
 PER_FEED = 12
 # Breaking news goes stale fast. Features and interest pieces stay good for longer.
-FAST = {"Top stories", "World", "US", "Business", "Minnesota"}
+FAST = {"Top stories", "World", "US", "Business", "Finance", "Minnesota"}
 MAX_AGE_HOURS, MAX_AGE_HOURS_SLOW = 72, 14 * 24
+LONG = {"Philosophy": 60 * 24}  # essays that don't date
 
 MEDIA = "{http://search.yahoo.com/mrss/}"
 ATOM = "{http://www.w3.org/2005/Atom}"
@@ -149,7 +165,7 @@ def main():
         except Exception as e:
             print(f"FAIL {src} / {cat}: {e}")
             continue
-        cutoff = now - (MAX_AGE_HOURS if cat in FAST else MAX_AGE_HOURS_SLOW) * 3600
+        cutoff = now - LONG.get(cat, MAX_AGE_HOURS if cat in FAST else MAX_AGE_HOURS_SLOW) * 3600
         for i in got:
             k = i["u"].split("?")[0]
             if k not in seen and i["ts"] >= cutoff:

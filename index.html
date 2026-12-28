@@ -68,7 +68,8 @@ main{max-width:680px;margin:0 auto;padding:12px 10px calc(60px + var(--sb))}
 .refresh{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:13px}
 .post.news .body{padding-left:16px;text-decoration:none;color:inherit}.post.news .acts{padding-left:10px}
 .post a.body{text-decoration:none;color:inherit}
-@media(max-width:460px){.logo{font-size:0;gap:0}}
+@media(max-width:460px){.logo{font-size:0;gap:0}.top{gap:4px}}
+@media(max-width:375px){.tab{padding:0 7px}.top{gap:1px;padding-left:10px;padding-right:6px}}
 #ptr{height:0;overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--mute);transition:height .25s ease}
 #ptr.drag{transition:none}#ptr svg{width:26px;height:26px}#ptr.ready{color:var(--acc)}
 #ptr.spin{color:var(--acc)}#ptr.spin svg{animation:spin .9s linear infinite}
@@ -84,6 +85,33 @@ main{max-width:680px;margin:0 auto;padding:12px 10px calc(60px + var(--sb))}
 .wform button{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);font-weight:600}
 .pick .big{width:100%;margin-top:18px}
 .done{text-align:center;padding:26px 16px 10px;color:var(--mute);font-size:15px}.done strong{display:block;color:var(--ink);font-size:18px;margin-bottom:2px}
+.dhead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:6px 6px 14px}
+.dhead h1{font:600 30px/1.05 "Newsreader",Georgia,serif;margin:0}.dhead p{margin:4px 0 0;color:var(--mute);font-size:14px}
+.pips{display:flex;gap:6px;flex:none;padding-bottom:5px}.pips i{width:26px;height:6px;border-radius:3px;background:var(--line);transition:background .3s}.pips i.on{background:var(--acc)}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.sec>h2{font-size:18px;line-height:1.25;margin:0}.sec>.sub2{margin:2px 0 12px;color:var(--mute);font-size:14px}
+.sec .big{margin-top:4px}.sec .refresh{min-height:44px;border-radius:22px;font-size:14px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.deck{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -10px 10px;padding:0 10px;overscroll-behavior-x:contain}
+.deck::-webkit-scrollbar{display:none}
+.idea{flex:0 0 calc(100% - 26px);scroll-snap-align:center;min-height:330px;border-radius:18px;padding:22px 20px 18px;display:flex;flex-direction:column;background:light-dark(#1d2a6b,#1a2350);color:#f3f4ff}
+.idea.c1{background:light-dark(#14513f,#103c30)}.idea.c2{background:light-dark(#6b2a1d,#4d2118)}.idea.c3{background:light-dark(#3f2a63,#2f2049)}
+.idea .lab{font-size:14px;font-weight:600;opacity:.8;margin:0 0 10px}
+.idea h2{font:600 29px/1.08 "Newsreader",Georgia,serif;margin:0 0 12px;text-wrap:balance}
+.idea p{font:400 19px/1.45 "Newsreader",Georgia,serif;margin:0}.idea.c3 p.q{font-size:26px;line-height:1.25;font-weight:500}
+.idea .by{margin-top:auto;padding-top:16px;font:500 14px/1.4 "Instrument Sans",sans-serif;opacity:.85}
+.word{font:600 32px/1.1 "Newsreader",Georgia,serif;margin:0}.word+p{margin:2px 0 8px;color:var(--mute);font-size:14px}
+.sec .ln{margin:0 0 10px}.sec .ex2{font:italic 400 18px/1.45 "Newsreader",Georgia,serif;margin:0 0 14px}
+.task{background:var(--bg);border-radius:12px;padding:14px;margin-bottom:12px}.task p{margin:0 0 12px}
+.clock{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;min-width:58px}
+.clues{list-style:none;margin:0 0 12px;padding:0}.clues li{padding:10px 0 10px 34px;position:relative;border-top:1px solid var(--line);line-height:1.4}.clues li:first-child{border-top:0}
+.clues li b{position:absolute;left:0;top:10px;width:24px;height:24px;border-radius:50%;background:var(--accsoft);color:var(--acc);font-size:13px;display:grid;place-items:center}
+.ev{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:12px;padding:6px 6px 6px 14px;margin-bottom:8px;background:var(--bg);min-height:58px}
+.ev span{flex:1;line-height:1.3;font-weight:500}.ev em{font-style:normal;color:var(--mute);font-size:14px;font-weight:600;padding-right:8px}
+.ev.ok{border-color:light-dark(#15803d,#4ade80);background:light-dark(#e8f6ec,#13291b)}
+.mv{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;color:var(--mute);flex:none}.mv svg{width:20px;height:20px}.mv:disabled{opacity:.25}
+.res{margin:0 0 12px}.res strong{display:block;font-size:17px}.msg{color:var(--mute);font-size:14px;margin:10px 0 0;min-height:21px}
+.lr{display:block;text-decoration:none;color:inherit}.lr strong{display:block;font-size:17px;line-height:1.3;margin-top:4px}
 .empty{text-align:center;padding:48px 16px;color:var(--mute)}
 /* reader */
 #reader{position:fixed;inset:0;z-index:10;background:var(--card);overflow-y:auto;-webkit-overflow-scrolling:touch;transform:translateY(100%);transition:transform .3s ease;visibility:hidden;overscroll-behavior:contain}
@@ -143,6 +171,7 @@ article h1{font:600 clamp(30px,7vw,42px)/1.08 "Newsreader",Georgia,serif;margin:
   <div class="top">
     <div class="logo"><img src="icon.png" alt="" width="32" height="32">Burrow</div>
     <button class="tab on" id="tFeed">For you</button>
+    <button class="tab" id="tDaily">Daily</button>
     <button class="tab" id="tNews">News</button>
     <button class="tab" id="tSaved">Saved</button>
     <button class="ico" id="themeBtn" aria-label="Switch light or dark mode"></button>
@@ -171,17 +200,17 @@ const API='https://en.wikipedia.org/w/api.php';
 const REST='https://en.wikipedia.org/api/rest_v1';
 // interest -> colour. Names match the sections in news.py.
 const TOPICS={Engineering:'#b45309',Outdoors:'#15803d',Minnesota:'#1e40af',Science:'#0e7490',Space:'#4f46e5',Tech:'#2563eb',
- Nature:'#3f7d20',History:'#c2410c',Music:'#a16207',Aviation:'#0369a1',Business:'#047857',Food:'#be123c',Health:'#0891b2',
+ Nature:'#3f7d20',History:'#c2410c',Music:'#a16207',Aviation:'#0369a1',Business:'#047857',Finance:'#4d7c0f',Philosophy:'#7e22ce',Food:'#be123c',Health:'#0891b2',
  'Art & design':'#db2777','Top stories':'#475569',US:'#7f1d1d',World:'#6d28d9'};
 const HARD=new Set(['Top stories','US','World']);// general headlines: in News, and in For you only if picked
-const FAST=new Set([...HARD,'Business','Minnesota']);
+const FAST=new Set([...HARD,'Business','Finance','Minnesota']);
 const SPECIAL={Shared:'#2340ff',News:'#0f172a'};
 const tc=t=>TOPICS[t]||SPECIAL[t]||'#64748b';
 
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k,d){try{const v=localStorage.getItem('burrow_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('burrow_'+k,JSON.stringify(v))}catch(e){}}};
-const key=p=>p.u?'u:'+String(p.u).split(/[?#]/)[0]:String(p.title).toLowerCase();
+const key=p=>p.idea?'i:'+p.t:p.u?'u:'+String(p.u).split(/[?#]/)[0]:String(p.title).toLowerCase();
 const wikiUrl=t=>'https://en.wikipedia.org/wiki/'+encodeURIComponent(String(t).replace(/ /g,'_'));
 const httpsImg=u=>u?String(u).replace(/^\/\//,'https://'):'';
 async function api(params){
@@ -281,7 +310,13 @@ function pickerHTML(){
    <div class="pgrid">${words.map((w,i)=>`<button class="pk on" data-rmw="${i}" aria-label="Stop following ${esc(w)}">${esc(w)} ×</button>`).join('')}</div>
    <button class="big" id="pickDone">Show my feed</button></section>`;
 }
+function ideaPost(p,i){
+  return `<div class="post news" style="--t:${tc('Philosophy')}"><div style="flex:1"><div class="body"><div class="meta"><span class="sub"><span class="dot"></span>Daily idea</span><span>· ${esc(p.who)}</span></div>
+   <h2>${esc(p.t)}</h2><p style="margin:0 0 8px;font-size:15px;line-height:1.45">${esc(p.idea)}</p><p style="margin:0 0 8px;font-size:15px;line-height:1.45;color:var(--mute)">${esc(p.ask)}</p></div>
+   <div class="acts"><button class="act on" data-a="save" data-i="${i}">${ICON.save}Saved</button><button class="act" data-a="share" data-i="${i}">${ICON.share}Share</button></div></div></div>`;
+}
 function postHTML(p,i){
+  if(p.idea)return ideaPost(p,i);
   if(p.u)return articleHTML(p,i);
   const k=key(p),v=votes[k]||0,isS=saved.some(s=>key(s)===k),r=readSet.has(k);
   return `<div class="post${r?' read':''}" style="--t:${tc(p.topic)}">
@@ -300,8 +335,9 @@ function postHTML(p,i){
 }
 function render(){
   chips();
-  $('#tFeed').classList.toggle('on',view==='feed');$('#tSaved').classList.toggle('on',view==='saved');$('#tNews').classList.toggle('on',view==='news');
-  $('#chips').style.display=view==='saved'?'none':'';
+  $('#tFeed').classList.toggle('on',view==='feed');$('#tSaved').classList.toggle('on',view==='saved');$('#tNews').classList.toggle('on',view==='news');$('#tDaily').classList.toggle('on',view==='daily');
+  $('#chips').style.display=view==='saved'||view==='daily'?'none':'';
+  if(view==='daily'){renderDaily();return}
   if(view==='news'){renderNews();return}
   if(view==='saved'){
     shown=saved.slice().reverse();
@@ -326,11 +362,11 @@ function newsUrls(){
   u.push('news.json');return u;
 }
 async function loadNews(){
-  if(newsLoading)return;newsLoading=true;newsErr=false;if(view==='news'||!news)render();
+  if(newsLoading)return;newsLoading=true;newsErr=false;if(view==='news'||!news&&view!=='daily')render();
   let got=null;
   for(const url of newsUrls()){try{const r=await fetch(url+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)continue;const j=await r.json();if(j&&Array.isArray(j.items)){got=j;break}}catch(e){}}
   if(got){news=got;newsAt=Date.now()}else newsErr=true;
-  newsLoading=false;if(view!=='saved'&&!editing){if(view==='feed'||!feed.length)buildFeed();render()}else if(!feed.length)buildFeed();
+  newsLoading=false;if(view==='daily'){if(!feed.length)buildFeed();paintLong()}else if(view!=='saved'&&!editing){if(view==='feed'||!feed.length)buildFeed();render()}else if(!feed.length)buildFeed();
 }
 function renderNews(){
   if(!news){$('#main').innerHTML=newsLoading?'<div class="skel"></div>'.repeat(4):`<div class="empty">No headlines yet. They show up after the hourly updater has run once.</div><div class="more"><button class="big" id="newsRefresh">Try again</button></div>`;return}
@@ -349,6 +385,138 @@ async function background(n,btn){
     const pg=(j.query?.pages||[])[0];
     if(pg){btn.lastChild.textContent='Background';openReader(toPost(pg,'News'))}else btn.lastChild.textContent='No background found';
   }catch(e){btn.lastChild.textContent='Couldn’t reach Wikipedia'}
+}
+
+/* ---------- Daily: one idea, one word, two small games, then done ---------- */
+let bank=null,bankErr=false,day=null,deckAt=0,tick=null,left=60;
+const localDay=()=>{const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5};
+const DAY0=Date.UTC(2026,11,27)/864e5;
+const nth=(list,d)=>list[(((d-DAY0)%list.length)+list.length)%list.length];
+const rng=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+function eventsFor(d){// four well-spaced events, shuffled so the start is never already solved
+  const r=rng(d*7919),pool=bank.events.slice(),got=[];
+  while(got.length<4){const e=pool.splice(Math.floor(r()*pool.length),1)[0];if(got.every(g=>Math.abs(g[0]-e[0])>=8))got.push(e)}
+  const right=got.slice().sort((a,b)=>a[0]-b[0]);
+  do{for(let i=3;i>0;i--){const j=Math.floor(r()*(i+1));[got[i],got[j]]=[got[j],got[i]]}}while(got.some((g,i)=>g===right[i]));
+  return{start:got.map(e=>e[0]),right};
+}
+function loadDay(){
+  const d=localDay();if(day&&day.d===d)return;
+  const s=store.get('today',null);
+  stopTimer();hush();left=60;deckAt=0;
+  day=s&&s.d===d?s:{d,idea:false,say:false,clues:1,miss:[],dig:0,order:null,tries:0,line:0};// dig and line: 0 playing, 1 solved, -1 out of goes
+}
+const keep=()=>store.set('today',day);
+const doneCount=()=>[day.idea,day.say,day.dig!==0,day.line!==0].filter(Boolean).length;
+function streak(){const s=new Set(store.get('ideaDays',[]));let d=localDay(),n=0;if(!s.has(d))d--;while(s.has(d)){n++;d--}return n}
+function headHTML(){const n=streak(),c=doneCount();
+  return `<div><h1>${new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</h1><p>${c===4?'All done for today':n>1?n+' days in a row':'About five minutes, then you’re done'}</p></div>
+   <div class="pips" role="img" aria-label="${c} of 4 done">${[day.idea,day.say,day.dig!==0,day.line!==0].map(x=>`<i class="${x?'on':''}"></i>`).join('')}</div>`}
+function ideaDone(){
+  if(day.idea)return;day.idea=true;keep();
+  const s=store.get('ideaDays',[]);if(!s.includes(day.d)){s.push(day.d);store.set('ideaDays',s.slice(-400))}
+  paintHead();
+}
+function paintHead(){const h=$('#dhead');if(h)h.innerHTML=headHTML();const e=$('#dend');if(e)e.innerHTML=endHTML()}
+const today=()=>({idea:nth(bank.ideas,day.d),word:nth(bank.words,day.d),dig:nth(bank.digs,day.d)});
+const UPA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14l6-6 6 6"/></svg>',DNA=UPA.replace('M6 14l6-6 6 6','M6 10l6 6 6-6');
+const yr=y=>y<0?-y+' BCE':y<1000?y+' CE':y;
+function digHTML(d){
+  const over=day.dig!==0,n=over&&day.dig===1?day.clues:over?5:day.clues;
+  return `<h2>Dig</h2><p class="sub2">Name it in as few clues as you can. Each clue is easier than the last.</p>
+   <ol class="clues">${d.c.slice(0,n).map((c,i)=>`<li><b>${i+1}</b>${esc(c)}</li>`).join('')}</ol>
+   ${over?`<div class="res"><strong>${esc(d.a[0])}${day.dig===1?`, in ${day.clues} clue${day.clues>1?'s':''}`:''}</strong>${esc(d.r)}</div>`
+    :`<form class="wform" id="digForm"><input id="digIn" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60" placeholder="Your guess" aria-label="Your guess" enterkeyhint="go"><button>Guess</button></form>
+     <button class="refresh" data-d="clue">${day.clues<5?'Dig deeper':'Show the answer'}</button>
+     <p class="msg" role="status">${day.miss.length?'Not '+esc(day.miss[day.miss.length-1])+'.':''}</p>`}`;
+}
+function lineHTML(){
+  const ev=eventsFor(day.d),by=Object.fromEntries(ev.right.map(e=>[e[0],e[1]])),over=day.line!==0;
+  if(!day.order)day.order=ev.start;
+  const list=over?ev.right.map(e=>e[0]):day.order,okAt=i=>list[i]===ev.right[i][0];
+  return `<h2>Timeline</h2><p class="sub2">Put these in order, earliest at the top. You get three checks.</p>
+   ${list.map((y,i)=>{const ok=over||day.locked&&day.locked.includes(y);return `<div class="ev${ok&&okAt(i)&&(day.line!==-1)?' ok':''}"><span>${esc(by[y])}</span>${over?`<em>${yr(y)}</em>`:ok?'<em>Right spot</em>':`<button class="mv" data-d="up" data-y="${y}" aria-label="Move up: ${esc(by[y])}"${canMove(i,-1)?'':' disabled'}>${UPA}</button><button class="mv" data-d="dn" data-y="${y}" aria-label="Move down: ${esc(by[y])}"${canMove(i,1)?'':' disabled'}>${DNA}</button>`}</div>`}).join('')}
+   ${over?`<div class="res" style="margin-top:12px"><strong>${day.line===1?`Solved in ${day.tries} ${day.tries===1?'check':'checks'}`:'That one was tough'}</strong>${day.line===1?'':'Here’s the right order.'}</div>`
+    :`<button class="refresh" data-d="check">Check order</button><p class="msg" role="status">${day.tries?`${3-day.tries} ${3-day.tries===1?'check':'checks'} left.`:''}</p>`}`;
+}
+// moves skip over rows already locked in the right spot
+const slot=(i,dir)=>{let j=i+dir;const L=day.locked||[];while(j>=0&&j<4&&L.includes(day.order[j]))j+=dir;return j>=0&&j<4?j:-1};
+const canMove=(i,dir)=>slot(i,dir)>=0;
+function sayHTML(t){const w=t.word;
+  return `<h2>Say it well</h2><p class="sub2">One good word and one minute of talking.</p>
+   <p class="word">${esc(w.w)}</p><p>${esc(w.say)} · ${esc(w.pos)}</p><p class="ln">${esc(w.def)}</p><p class="ex2">${esc(w.ex)}</p>
+   <div class="task"><p>Explain “${esc(t.idea.t)}” out loud, as if to a friend. Work in <strong>${esc(w.w)}</strong> if you can.</p>
+   <div class="btns"><button class="refresh" data-d="timer" id="timerBtn">${tick?'Stop':day.say?'Go again':'Start 60 seconds'}</button><span class="clock" id="clock" aria-live="off">${tick?left:''}</span>${day.say?'<span class="sub2" style="margin:0;color:var(--mute)">Done</span>':''}</div></div>
+   <button class="act" style="padding-left:0" data-d="hear">Hear the word</button>`}
+function longPick(){if(!news)return null;const a=news.items.filter(n=>n.cat==='Philosophy'&&votes[key(n)]!==-1);return a.length?a.find(n=>!readSet.has(key(n)))||a[0]:null}
+function paintLong(){const b=$('#dlong');if(!b)return;const n=longPick();b.style.display=n?'':'none';
+  if(n)b.innerHTML=`<h2>One longer read</h2><p class="sub2">If you want to stay with it a bit.</p><a class="lr" id="lrA" href="${esc(safeUrl(n.u))}" target="_blank" rel="noopener">${img(n.img)}<span class="meta">${esc(n.src)}</span><strong>${esc(n.t)}</strong></a>`}
+function endHTML(){return doneCount()===4?`<div class="done"><strong>That’s today’s</strong>A new set arrives at midnight.</div><div class="more"><button class="refresh" data-d="share">Share my results</button></div>`:''}
+function renderDaily(){
+  if(!bank){$('#main').innerHTML=bankErr?'<div class="empty">Couldn’t load today’s set. Check your connection.</div><div class="more"><button class="big" data-d="retry">Try again</button></div>':'<div class="skel" style="height:360px"></div><div class="skel"></div>';if(!bankErr)loadBank();return}
+  loadDay();const t=today(),x=t.idea,sv=saved.some(s=>key(s)===key(x));
+  $('#main').innerHTML=`<div class="dhead" id="dhead">${headHTML()}</div>
+   <section class="sec" aria-label="Idea of the day"><div class="deck" id="deck" tabindex="0" aria-label="Idea cards, scroll sideways">
+    <div class="idea"><h2>${esc(x.t)}</h2><p>${esc(x.idea)}</p><div class="by">${esc(x.who)}<br>${esc(x.src)}</div></div>
+    <div class="idea c1"><p class="lab">In real life</p><p>${esc(x.life)}</p></div>
+    <div class="idea c2"><p class="lab">The pushback</p><p>${esc(x.push)}</p></div>
+    <div class="idea c3"><p class="lab">Sit with this</p><p class="q">${esc(x.ask)}</p></div></div>
+    <div class="btns"><button class="refresh" data-d="next" id="nextBtn">Next card</button><button class="act" data-d="listen" id="listenBtn">Listen</button><button class="act${sv?' on':''}" data-d="save">${ICON.save}${sv?'Saved':'Save'}</button><button class="act" data-d="wiki">Read more</button></div></section>
+   <section class="sec" id="dsay">${sayHTML(t)}</section><section class="sec" id="ddig">${digHTML(t.dig)}</section><section class="sec" id="dline">${lineHTML()}</section>
+   <section class="sec" id="dlong"></section><div id="dend">${endHTML()}</div>`;
+  const dk=$('#deck');if(deckAt)dk.scrollLeft=deckAt*(dk.firstElementChild.offsetWidth+10);
+  dk.addEventListener('scroll',()=>{const i=Math.round(dk.scrollLeft/(dk.firstElementChild.offsetWidth+10));if(i!==deckAt){deckAt=i;paintNext()}if(i===3)ideaDone()},{passive:true});
+  paintNext();paintLong();
+}
+function paintNext(){const b=$('#nextBtn');if(b)b.textContent=deckAt>=3?'Back to the start':`Next card (${deckAt+1} of 4)`}
+async function loadBank(){try{const r=await fetch('daily.json');if(!r.ok)throw 0;bank=await r.json()}catch(e){bankErr=true}if(view==='daily')render()}
+const norm=t=>String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/^\s*(the|a|an)\s+/,'').replace(/[^a-z0-9]/g,'');
+function near1(a,b){// allow one slipped letter in longer answers
+  if(a===b)return true;if(b.length<6||Math.abs(a.length-b.length)>1)return false;
+  let i=0;while(i<a.length&&a[i]===b[i])i++;let j=0;while(j<a.length-i&&j<b.length-i&&a[a.length-1-j]===b[b.length-1-j])j++;
+  return Math.max(a.length,b.length)-i-j<=1}
+function guess(){
+  const i=$('#digIn'),g=(i?.value||'').trim();if(!g||day.dig)return;const d=today().dig;
+  if(d.a.some(a=>near1(norm(g),norm(a))))day.dig=1;
+  else{day.miss.push(g);if(day.clues<5)day.clues++;else day.dig=-1}
+  keep();$('#ddig').innerHTML=digHTML(d);paintHead();if(!day.dig)$('#digIn').focus({preventScroll:true});
+}
+function checkLine(){
+  const right=eventsFor(day.d).right.map(e=>e[0]);day.tries++;day.locked=day.order.filter((y,i)=>y===right[i]);
+  if(day.locked.length===4)day.line=1;else if(day.tries>=3)day.line=-1;
+  keep();$('#dline').innerHTML=lineHTML();paintHead();
+}
+function stopTimer(){clearInterval(tick);tick=null}
+function timer(){
+  hush();
+  if(tick){stopTimer();$('#dsay').innerHTML=sayHTML(today());return}
+  const end=Date.now()+60000;left=60;
+  tick=setInterval(()=>{left=Math.max(0,Math.ceil((end-Date.now())/1000));const c=$('#clock');if(c)c.textContent=left;
+    if(!left){stopTimer();day.say=true;keep();try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}toast('One minute. Nice work.');if($('#dsay')){$('#dsay').innerHTML=sayHTML(today());paintHead()}}},250);
+  $('#dsay').innerHTML=sayHTML(today());
+}
+let talking=false;
+function hush(){talking=false;try{speechSynthesis.cancel()}catch(e){}const b=$('#listenBtn');if(b)b.textContent='Listen'}
+function speak(t,after){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.98;u.onend=after||null;speechSynthesis.speak(u);return true}catch(e){toast('Reading aloud isn’t available here');return false}}
+function listen(){
+  if(talking){hush();return}const x=today().idea;
+  if(speak([x.t,'From '+x.who,x.idea,'In real life. '+x.life,'The pushback. '+x.push,'Something to sit with. '+x.ask].join('. ').replace(/([.?!])\. /g,'$1 '),()=>{if(talking){talking=false;const b=$('#listenBtn');if(b)b.textContent='Listen';ideaDone()}})){talking=true;$('#listenBtn').textContent='Stop'}
+}
+function dailyTap(b){
+  const a=b.dataset.d;
+  if(a==='retry'){bankErr=false;render();return}
+  if(day.d!==localDay()){render();return}
+  const x=today().idea;
+  if(a==='next'){const k=$('#deck'),i=deckAt>=3?0:deckAt+1;k.scrollTo({left:i*(k.firstElementChild.offsetWidth+10),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+  if(a==='listen')listen();
+  if(a==='save'){toggleSave(x);const on=saved.some(s=>key(s)===key(x));b.classList.toggle('on',on);b.lastChild.textContent=on?'Saved':'Save'}
+  if(a==='wiki'){hush();openReader({title:x.w,topic:'Philosophy',desc:'',extract:'',img:''})}
+  if(a==='timer')timer();
+  if(a==='hear')speak(today().word.w);
+  if(a==='clue'){if(day.clues<5)day.clues++;else day.dig=-1;keep();$('#ddig').innerHTML=digHTML(today().dig);paintHead()}
+  if(a==='up'||a==='dn'){const y=+b.dataset.y,i=day.order.indexOf(y),j=slot(i,a==='up'?-1:1);if(j>=0){[day.order[i],day.order[j]]=[day.order[j],day.order[i]];keep();$('#dline').innerHTML=lineHTML();const n=$(`#dline [data-d=${a}][data-y="${y}"]`);if(n&&!n.disabled)n.focus({preventScroll:true})}}
+  if(a==='check')checkLine();
+  if(a==='share')shareLink(`Burrow Daily, ${new Date().toLocaleDateString(undefined,{month:'short',day:'numeric'})}\nDig: ${day.dig===1?day.clues+' of 5 clues':'missed'}\nTimeline: ${day.line===1?day.tries+' of 3 checks':'missed'}`,location.origin+location.pathname);
 }
 
 /* ---------- reader ---------- */
@@ -394,7 +562,7 @@ function openReader(p){
 }
 function goDeeper(p){trail.push(current);current=p;markRead(p);try{history.pushState({b:1},'')}catch(e){};paintReader()}
 function markRead(p){readSet.add(key(p));store.set('read',[...readSet].slice(-800))}
-function closeReader(){$('#reader').classList.remove('open');document.body.style.overflow='';trail=[];current=null;render()}
+function closeReader(){if(view==='daily'){$('#reader').classList.remove('open');document.body.style.overflow='';trail=[];current=null;return}$('#reader').classList.remove('open');document.body.style.overflow='';trail=[];current=null;render()}
 function stepBack(){if(trail.length){current=trail.pop();paintReader()}else closeReader()}
 let reqId=0;
 const dek=p=>(p.headline?`<p class="hook">${esc(p.headline)}</p>`:'')+(p.desc?`<p class="dek">${esc(p.desc)}</p>`:'');
@@ -442,11 +610,15 @@ async function loadRelated(title,id){
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
   if(b.dataset.edit){editing=!editing;window.scrollTo({top:0});if(!editing)buildFeed();render();return}
   if(b.dataset.n!==undefined){newsCat=b.dataset.n;window.scrollTo({top:0});render();return}filter=b.dataset.t;if(picks===null){picks=[];store.set('picks',picks)}editing=false;window.scrollTo({top:0});buildFeed();render()});
-$('#tFeed').onclick=()=>{view='feed';editing=false;window.scrollTo({top:0});if(news&&!feed.length)buildFeed();render();if(!news)loadNews()};
-$('#tSaved').onclick=()=>{view='saved';editing=false;render()};
-$('#tNews').onclick=()=>{view='news';editing=false;window.scrollTo({top:0});render();if(!news||Date.now()-newsAt>10*60000)loadNews()};
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(view==='news'&&Date.now()-newsAt>10*60000||view==='feed'&&!editing&&Date.now()-newsAt>60*60000))loadNews()});
+$('#tFeed').onclick=()=>{hush();stopTimer();view='feed';editing=false;window.scrollTo({top:0});if(news&&!feed.length)buildFeed();render();if(!news)loadNews()};
+$('#tSaved').onclick=()=>{hush();stopTimer();view='saved';editing=false;render()};
+$('#tDaily').onclick=()=>{view='daily';editing=false;window.scrollTo({top:0});render();if(!news)loadNews()};
+$('#tNews').onclick=()=>{hush();stopTimer();view='news';editing=false;window.scrollTo({top:0});render();if(!news||Date.now()-newsAt>10*60000)loadNews()};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&view==='daily'&&day&&day.d!==localDay())render();
+  if(!document.hidden&&(view==='news'&&Date.now()-newsAt>10*60000||view==='feed'&&!editing&&Date.now()-newsAt>60*60000))loadNews()});
 $('#main').addEventListener('click',e=>{
+  const dd=e.target.closest('[data-d]');if(dd){dailyTap(dd);return}
+  if(e.target.closest('#lrA')){const n=longPick();if(n&&!readSet.has(key(n))){learn(n,.5);markRead(n)}return}
   if(e.target.closest('#newsRefresh')){loadNews();return}
   const ns=e.target.closest('[data-ns]');if(ns){const n=shownNews[+ns.dataset.ns];if(n)shareLink(n.t,safeUrl(n.u));return}
   const bg=e.target.closest('[data-bg]');if(bg){background(shownNews[+bg.dataset.bg],bg);return}
@@ -460,7 +632,7 @@ $('#main').addEventListener('click',e=>{
   if(a==='read'){if(!readSet.has(k)){learn(p,.5);markRead(p);b.closest('.post').classList.add('read')}return}
   if(a==='open')openReader(p);
   if(a==='save'){toggleSave(p);render()}
-  if(a==='share'){if(p.u)shareLink(p.t,safeUrl(p.u));else sharePost(p)}
+  if(a==='share'){if(p.idea)shareLink(p.t+' ('+p.who+')\n'+p.idea,location.origin+location.pathname);else if(p.u)shareLink(p.t,safeUrl(p.u));else sharePost(p)}
   if(a==='up'||a==='down'){
     const val=a==='up'?1:-1,old=votes[k]||0,nv=old===val?0:val;
     learn(p,nv-old);
@@ -471,8 +643,8 @@ $('#main').addEventListener('click',e=>{
 });
 function addWord(){const i=$('#wnew'),w=(i?.value||'').trim().replace(/\s+/g,' ');if(!w)return false;
   w.split(',').map(x=>x.trim()).filter(x=>x.length>1).forEach(x=>{if(!words.some(y=>y.toLowerCase()===x.toLowerCase()))words.push(x)});store.set('words',words);return true}
-$('#main').addEventListener('submit',e=>{e.preventDefault();if(addWord()){editing=true;render();$('#wnew')?.focus()}});
-function toggleSave(p){const k=key(p),i=saved.findIndex(s=>key(s)===k);if(i>=0)saved.splice(i,1);else if(p.u){saved.push({t:p.t,u:p.u,s:p.s||'',src:p.src,cat:p.cat,img:p.img||'',ts:p.ts});learn(p,.5)}else saved.push({title:p.title,headline:p.headline||'',tag:p.tag||'',desc:p.desc||'',extract:p.extract||'',img:p.img||'',topic:p.topic||'Wikipedia'});store.set('saved',saved)}
+$('#main').addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='digForm'){guess();return}if(addWord()){editing=true;render();$('#wnew')?.focus()}});
+function toggleSave(p){const k=key(p),i=saved.findIndex(s=>key(s)===k);if(i>=0)saved.splice(i,1);else if(p.idea)saved.push({t:p.t,who:p.who,idea:p.idea,ask:p.ask,w:p.w});else if(p.u){saved.push({t:p.t,u:p.u,s:p.s||'',src:p.src,cat:p.cat,img:p.img||'',ts:p.ts});learn(p,.5)}else saved.push({title:p.title,headline:p.headline||'',tag:p.tag||'',desc:p.desc||'',extract:p.extract||'',img:p.img||'',topic:p.topic||'Wikipedia'});store.set('saved',saved)}
 $('#rShare').onclick=()=>{if(current)sharePost(current)};
 $('#rSave').onclick=()=>{if(!current)return;toggleSave(current);$('#rSave').classList.toggle('on',saved.some(s=>key(s)===key(current)))};
 $('#rBack').onclick=()=>{try{history.back()}catch(e){stepBack()}};

@@ -1,0 +1,1653 @@
+{
+"ideas": [
+{
+"t": "Sort what's yours",
+"who": "Epictetus",
+"src": "Enchiridion, about 125 CE",
+"w": "Enchiridion of Epictetus",
+"idea": "Some things are up to you: your choices, effort and judgments. Most things aren't: weather, reputation, other people. Stoic calm comes from putting your energy only in the first pile.",
+"life": "Before a hard meeting, prepare your point well. How the room reacts goes in the other pile.",
+"push": "The line is blurry. You can't control your health or your friendships, but you can influence them a lot, and giving up too early is its own mistake.",
+"ask": "What took your energy this week that was never yours to control?"
+},
+{
+"t": "The middle isn't mediocre",
+"who": "Aristotle",
+"src": "Nicomachean Ethics, 4th century BCE",
+"w": "Golden mean (philosophy)",
+"idea": "Every virtue sits between two ways of getting it wrong. Courage is between cowardice and recklessness. Generosity is between stinginess and waste. The right spot depends on the person and the moment.",
+"life": "Honest feedback has two failures: softening it until it says nothing, and being so blunt that nobody hears it.",
+"push": "Some things have no good middle. Nobody wants a moderate amount of cruelty, and Aristotle himself said so.",
+"ask": "Which way do you usually miss: too much or too little?"
+},
+{
+"t": "Could everyone do it?",
+"who": "Immanuel Kant",
+"src": "Groundwork of the Metaphysics of Morals, 1785",
+"w": "Categorical imperative",
+"idea": "Before you act, picture your reason as a rule that everyone follows. If the rule would destroy the thing you're relying on, you're making a private exception for yourself.",
+"life": "Skipping the line only works because everyone else stays in it.",
+"push": "You can word a rule narrowly enough to excuse nearly anything, so the test depends on describing your own motives honestly.",
+"ask": "Where do you quietly count yourself as the exception?"
+},
+{
+"t": "The experience machine",
+"who": "Robert Nozick",
+"src": "Anarchy, State, and Utopia, 1974",
+"w": "Experience machine",
+"idea": "Imagine a machine that gives you any life you want, and you'd never know it wasn't real. Many people hesitate to plug in. That suggests we want more than good feelings. We want to actually do things and be someone.",
+"life": "A trip you half watched through your phone can feel oddly thin afterward, even with great photos.",
+"push": "Maybe people refuse only because they fear change. Told they were already in the machine, some say they'd stay.",
+"ask": "What would you still want if nobody, including you, could tell it was fake?"
+},
+{
+"t": "The veil of ignorance",
+"who": "John Rawls",
+"src": "A Theory of Justice, 1971",
+"w": "Original position",
+"idea": "Design a society without knowing who you'll be in it: rich or poor, healthy or sick. Rawls thought the rules you'd pick from behind that veil would be fair ones.",
+"life": "It works at small scale too. Whoever cuts the pizza picks last.",
+"push": "Not everyone would play it safe. Someone who likes a gamble might accept a harsher society for a shot at the top.",
+"ask": "Which rule at your work would you change if your job were assigned at random tomorrow?"
+},
+{
+"t": "You can't step in the same river",
+"who": "Heraclitus",
+"src": "Fragments, about 500 BCE",
+"w": "Heraclitus",
+"idea": "A river keeps its name while its water never stops moving. Heraclitus saw everything this way. Change isn't something that happens to stable things. It's what they are made of.",
+"life": "A team that has replaced every member can still feel like the same team, and still not be.",
+"push": "If everything changes completely, it's hard to say what the \"it\" is. Plato pressed this worry hard.",
+"ask": "What about you has stayed the same for ten years?"
+},
+{
+"t": "Ship of Theseus",
+"who": "Plutarch",
+"src": "Life of Theseus, about 100 CE",
+"w": "Ship of Theseus",
+"idea": "A ship has its planks replaced one at a time until none are original. Is it the same ship? And if someone builds a second ship from the old planks, which one is real?",
+"life": "Think of an old truck with a new engine, frame and body panels. At some point the title is the oldest part.",
+"push": "Perhaps there's no deep answer and \"same\" just means whatever is useful to us at the time.",
+"ask": "If every part of a thing you love were replaced, what would you miss?"
+},
+{
+"t": "The unexamined life",
+"who": "Socrates, as told by Plato",
+"src": "Apology, 4th century BCE",
+"w": "The unexamined life is not worth living",
+"idea": "On trial for his life, Socrates said he couldn't stop questioning himself and others, because a life never looked at isn't fully lived. He chose death over silence.",
+"life": "One honest question at the end of a day can tell you more than a month of being busy.",
+"push": "Plenty of kind, happy people never do philosophy. It seems harsh to say their lives fall short.",
+"ask": "What do you believe mainly because you've never checked it?"
+},
+{
+"t": "Condemned to be free",
+"who": "Jean-Paul Sartre",
+"src": "Existentialism Is a Humanism, 1946",
+"w": "Existentialism Is a Humanism",
+"idea": "A paper knife is designed for a purpose before it exists. People aren't, Sartre argued. We show up first and define ourselves by what we do. Even refusing to choose is a choice.",
+"life": "\"I didn't have time\" often means \"I picked something else.\"",
+"push": "We don't start from zero. Family, money and luck shape which choices are really open.",
+"ask": "Which decision are you making right now by not making it?"
+},
+{
+"t": "Imagine Sisyphus happy",
+"who": "Albert Camus",
+"src": "The Myth of Sisyphus, 1942",
+"w": "The Myth of Sisyphus",
+"idea": "Sisyphus must push a rock uphill forever and watch it roll back. Camus used him to picture a life with no guaranteed meaning. His answer was not despair but defiance: the effort can be enough to fill a person.",
+"life": "The inbox refills, the dishes come back, the line needs running again tomorrow. The work can still be yours.",
+"push": "Calling it noble could be a way to make peace with something you ought to change.",
+"ask": "Which repeating task would you miss if it vanished?"
+},
+{
+"t": "The cave",
+"who": "Plato",
+"src": "Republic, about 375 BCE",
+"w": "Allegory of the cave",
+"idea": "Prisoners chained in a cave take shadows on the wall for the whole world. One gets free, sees daylight, and returns to tell the rest. They think he's lost it.",
+"life": "A feed shows you shadows picked by someone else. It's easy to forget there is a projector.",
+"push": "It flatters whoever is telling it. Everyone thinks they're the one who got out.",
+"ask": "How would you find out if you were still looking at shadows?"
+},
+{
+"t": "Hume's missing \"ought\"",
+"who": "David Hume",
+"src": "A Treatise of Human Nature, 1739–40",
+"w": "Is–ought problem",
+"idea": "Writers describe how things are, Hume noticed, and then slide into how things should be without explaining the jump. Facts alone don't hand you values.",
+"life": "\"We've always done it this way\" is a fact. \"So we should keep doing it\" needs its own argument.",
+"push": "Some philosophers think certain facts, like the fact that you made a promise, do carry an \"ought\" with them.",
+"ask": "When did someone last give you a fact and call it a reason?"
+},
+{
+"t": "Will the sun rise?",
+"who": "David Hume",
+"src": "An Enquiry Concerning Human Understanding, 1748",
+"w": "Problem of induction",
+"idea": "We expect the future to look like the past because it always has. But that reasoning assumes the very thing it's meant to prove. Habit, not logic, does the work.",
+"life": "A machine that has never faulted on Tuesdays hasn't promised you anything about this Tuesday.",
+"push": "We have no better option, and doubting it hasn't stopped anyone from eating breakfast.",
+"ask": "What are you sure of only because it hasn't failed yet?"
+},
+{
+"t": "Prove it wrong",
+"who": "Karl Popper",
+"src": "The Logic of Scientific Discovery, 1934",
+"w": "Falsifiability",
+"idea": "A theory earns trust by taking risks. If no possible result could count against it, Popper argued, it isn't scientific, however many examples seem to support it.",
+"life": "Before running a trial, write down which result would change your mind. Then look for that one.",
+"push": "Real scientists don't drop a good theory after one bad result, and often they're right not to.",
+"ask": "What would it take to change your mind about something you care about?"
+},
+{
+"t": "Occam's razor",
+"who": "William of Ockham",
+"src": "14th century",
+"w": "Occam's razor",
+"idea": "Between explanations that cover the facts equally well, prefer the one that assumes less. It doesn't say the simple answer is true. It says to make the extra parts earn their place.",
+"life": "Check that it's plugged in before you suspect the control board.",
+"push": "The world is sometimes complicated, and \"simpler\" depends on what you already take for granted.",
+"ask": "Where are you holding onto a more elaborate story than you need?"
+},
+{
+"t": "The trolley problem",
+"who": "Philippa Foot",
+"src": "1967, later expanded by Judith Jarvis Thomson",
+"w": "Trolley problem",
+"idea": "A runaway trolley will hit five people. You can switch it to a track with one. Most say switch. But most won't push a person off a bridge to stop it, even though the numbers match.",
+"life": "Safety rules often work this way. We accept some risks as side effects that we'd never cause on purpose.",
+"push": "Life almost never gives you perfect knowledge and two options, so our gut answers may not mean much.",
+"ask": "Is there a real difference between causing harm and allowing it?"
+},
+{
+"t": "Two kinds of freedom",
+"who": "Isaiah Berlin",
+"src": "Two Concepts of Liberty, 1958",
+"w": "Two Concepts of Liberty",
+"idea": "One freedom is having nobody stop you. The other is being in charge of yourself. You can have the first without the second, and pushing the second on people has excused a lot of tyranny.",
+"life": "Nobody forces you to scroll. Whether you're free when you do it is another question.",
+"push": "Some argue the two are really one idea seen from different sides.",
+"ask": "Which one do you have less of right now?"
+},
+{
+"t": "The banality of evil",
+"who": "Hannah Arendt",
+"src": "Eichmann in Jerusalem, 1963",
+"w": "Eichmann in Jerusalem",
+"idea": "Watching a Nazi organizer on trial, Arendt was struck by how ordinary he seemed. She concluded that great harm can come from people who simply stop thinking about what they're part of.",
+"life": "\"I just process the forms\" is a sentence worth noticing when you hear yourself say it.",
+"push": "Later historians argue Eichmann was a committed believer who played the dull clerk in court.",
+"ask": "Where do you go along without asking what it adds up to?"
+},
+{
+"t": "Eternal return",
+"who": "Friedrich Nietzsche",
+"src": "The Gay Science, 1882",
+"w": "Eternal return",
+"idea": "Suppose a demon told you that you'd live this exact life again, every detail, forever. Would that crush you or delight you? Nietzsche offered it as a test of how you feel about your life.",
+"life": "Try it on a normal Tuesday, not on your best day.",
+"push": "If you couldn't remember the earlier rounds, it's fair to ask why repeating should matter at all.",
+"ask": "What would you change first if this week were on a loop?"
+},
+{
+"t": "Pascal's wager",
+"who": "Blaise Pascal",
+"src": "Pensées, 1670",
+"w": "Pascal's wager",
+"idea": "You can't prove whether God exists, but you have to live one way or the other. Pascal argued that if belief might win everything and costs little, it's the better bet.",
+"life": "It's an early version of how we think about insurance: a small cost against a huge stake.",
+"push": "Which god should you bet on? And can you choose to believe something because it pays?",
+"ask": "Do you hold any belief because of what it does for you?"
+},
+{
+"t": "The butterfly dream",
+"who": "Zhuangzi",
+"src": "Zhuangzi, about 300 BCE",
+"w": "Zhuangzi (book)",
+"idea": "Zhuangzi dreamed he was a butterfly, happy and with no idea he was Zhuangzi. Waking up, he wondered if he was a man who had dreamed of a butterfly or a butterfly now dreaming of a man.",
+"life": "Being absorbed in something can make your usual self seem like the odd one.",
+"push": "We do tell dreams from waking most of the time, because waking life hangs together and dreams don't.",
+"ask": "When do you most forget yourself?"
+},
+{
+"t": "Doing by not forcing",
+"who": "Laozi",
+"src": "Tao Te Ching, about 4th century BCE",
+"w": "Wu wei",
+"idea": "Wu wei is often translated as \"non-action,\" but it's closer to action without strain. Water doesn't fight the rock. It goes around, and in time the rock changes.",
+"life": "Let the saw do the cutting. Pushing harder makes a worse cut.",
+"push": "Some things only move when someone pushes, and calm can be a cover for avoiding a fight.",
+"ask": "What are you forcing that might go better with less effort?"
+},
+{
+"t": "The second arrow",
+"who": "Buddhist teaching",
+"src": "Sallatha Sutta",
+"w": "Sallatha Sutta",
+"idea": "Being hurt is like being hit by an arrow. Then we add a second one: the anger, the replaying, the \"why me.\" The first may be unavoidable. The second is often ours.",
+"life": "Traffic makes you late. An hour of being furious about it is extra.",
+"push": "Some anger is useful. It tells you something is wrong and gets you to fix it.",
+"ask": "What second arrow have you been carrying lately?"
+},
+{
+"t": "A view from above",
+"who": "Marcus Aurelius",
+"src": "Meditations, about 175 CE",
+"w": "Meditations",
+"idea": "The emperor often reminded himself to look at life from far overhead: armies, markets, weddings and funerals, all small and all passing. He used it to shrink worries, not to stop caring.",
+"life": "Ask if this will matter in five years. If not, give it five minutes.",
+"push": "From high enough up nothing matters, including the things that should.",
+"ask": "Which worry looks smallest from up there?"
+},
+{
+"t": "Time is the real money",
+"who": "Seneca",
+"src": "On the Shortness of Life, about 49 CE",
+"w": "De Brevitate Vitae (Seneca)",
+"idea": "Life isn't too short, Seneca said. We waste a lot of it. People guard their property closely but hand out their time to anyone who asks.",
+"life": "Put a dollar value on an hour, then look at last week's screen time.",
+"push": "Rest and wandering aren't waste, and counting every hour can ruin them.",
+"ask": "Who or what gets your time without ever really asking?"
+},
+{
+"t": "Is pleasure enough?",
+"who": "John Stuart Mill",
+"src": "Utilitarianism, 1861",
+"w": "Utilitarianism (book)",
+"idea": "Mill thought happiness was the goal, but not all pleasures were equal. Those who know both the simple and the demanding kind, he said, tend not to give up the demanding kind.",
+"life": "A hard project and an easy show can both feel good. Only one of them still feels good on Thursday.",
+"push": "It looks convenient that a philosopher ranked the philosopher's pleasures highest.",
+"ask": "Which of your pleasures would you defend as better, not just different?"
+},
+{
+"t": "Let people be wrong",
+"who": "John Stuart Mill",
+"src": "On Liberty, 1859",
+"w": "On Liberty",
+"idea": "The only good reason to use power over someone against their will, Mill argued, is to prevent harm to others. Their own good isn't reason enough. You can persuade them, but not force them.",
+"life": "A roommate's odd diet is theirs. A roommate's smoke in the hallway is yours too.",
+"push": "Few choices affect only one person, so where harm begins is most of the argument.",
+"ask": "When did you last push someone \"for their own good\"?"
+},
+{
+"t": "The other as a person",
+"who": "Martin Buber",
+"src": "I and Thou, 1923",
+"w": "I and Thou",
+"idea": "We can meet the world as an \"It,\" something to use or sort, or as a \"You,\" someone to be with. We need both, but a life of only \"It\" isn't a full one.",
+"life": "Notice the difference between ordering coffee and talking to the person who makes it.",
+"push": "You can't have a deep encounter with everyone, and treating people as roles is often polite and efficient.",
+"ask": "Who have you been treating as a function lately?"
+},
+{
+"t": "Pay attention",
+"who": "Simone Weil",
+"src": "Letter to Joë Bousquet, 1942",
+"w": "Simone Weil",
+"idea": "Weil believed that real attention, quiet and without an agenda, is one of the rarest gifts you can give anyone. Most listening is just waiting to talk.",
+"life": "Put the phone face down, then ask one more question than you normally would.",
+"push": "Attention without action can leave someone understood and still stuck.",
+"ask": "Who gave you their full attention recently?"
+},
+{
+"t": "Not born but made",
+"who": "Simone de Beauvoir",
+"src": "The Second Sex, 1949",
+"w": "The Second Sex",
+"idea": "Beauvoir argued that much of what gets called a woman's nature is taught by habit, expectation and story. If roles are made, they can be remade.",
+"life": "Look at who gets asked to plan the party and who gets asked to lift the boxes.",
+"push": "People still argue about how much is learned and how much is biology, and the answer may differ by trait.",
+"ask": "Which part of \"that's just how I am\" did you learn from someone else?"
+},
+{
+"t": "Do the work, drop the outcome",
+"who": "Bhagavad Gita",
+"src": "about 1st century BCE",
+"w": "Bhagavad Gita",
+"idea": "Krishna tells the warrior Arjuna to act because the action is right, and to let go of the results. You have a claim on the work, not on its rewards.",
+"life": "Send the application you're proud of, then stop refreshing the inbox.",
+"push": "Results matter to the people you affect. Not caring about them can be careless.",
+"ask": "What would you do the same way even if it failed?"
+},
+{
+"t": "Where is the chariot?",
+"who": "Nagasena",
+"src": "Milinda Panha, about 100 BCE",
+"w": "Milinda Panha",
+"idea": "A monk asks a king where his chariot is. Not the wheels, not the axle, not the frame. \"Chariot\" is just a handy name for the parts working together. So, he says, is \"self.\"",
+"life": "A company, a band and a season are all real enough to name, with no single piece you could point to.",
+"push": "Something seems to be doing the noticing, and naming parts doesn't explain that.",
+"ask": "If you listed your parts, where would you stop and say \"that's me\"?"
+},
+{
+"t": "Ubuntu",
+"who": "Southern African philosophy",
+"src": "traditional",
+"w": "Ubuntu philosophy",
+"idea": "Ubuntu is often summed up as the idea that a person is a person through other people. You don't start alone and then join a community. The community is how you became someone.",
+"life": "Trace a skill you're proud of back to whoever first showed you.",
+"push": "A strong group can also smother the person who doesn't fit.",
+"ask": "Who made you possible?"
+},
+{
+"t": "Chesterton's fence",
+"who": "G. K. Chesterton",
+"src": "The Thing, 1929",
+"w": "G. K. Chesterton",
+"idea": "You find a fence across a road and can't see why it's there. That's exactly when you shouldn't remove it. Find out what it was for, and then you may be allowed to take it down.",
+"life": "Before deleting that strange step in the procedure, ask who added it and what went wrong that day.",
+"push": "Used lazily, it protects every bad habit. At some point the lack of a reason is the answer.",
+"ask": "What have you been wanting to remove without knowing why it exists?"
+},
+{
+"t": "Seeing as",
+"who": "Ludwig Wittgenstein",
+"src": "Philosophical Investigations, 1953",
+"w": "Philosophical Investigations",
+"idea": "What makes something a \"game\"? Board games, tag and solitaire share no single feature. They overlap like relatives in a family. Many words work this way, and arguing over a strict definition misses it.",
+"life": "Two people fighting over whether a hot dog is a sandwich are doing philosophy of language.",
+"push": "In law and engineering, a loose definition gets people hurt, so sometimes you must draw the line.",
+"ask": "Which word do you and a friend use differently without noticing?"
+},
+{
+"t": "Knowing how",
+"who": "Gilbert Ryle",
+"src": "The Concept of Mind, 1949",
+"w": "The Concept of Mind",
+"idea": "Knowing facts about riding a bike won't keep you upright. Ryle separated knowing that from knowing how, and thought we wrongly treat skill as a poor cousin of theory.",
+"life": "The operator who hears that a machine sounds off may know more than the manual does.",
+"push": "Some skills might be made of facts we've absorbed so well that we can't state them anymore.",
+"ask": "What can you do well that you couldn't explain?"
+},
+{
+"t": "What is it like to be a bat?",
+"who": "Thomas Nagel",
+"src": "1974",
+"w": "What Is It Like to Be a Bat?",
+"idea": "You could learn every fact about a bat's sonar and still not know what it feels like from the inside. Nagel thought this gap makes the mind harder to explain than other things.",
+"life": "You can read everything about grief and still be surprised by it.",
+"push": "Maybe the gap is in our imagination today and not in the world. Science has closed gaps before.",
+"ask": "Whose inside view do you assume you understand?"
+},
+{
+"t": "Moral luck",
+"who": "Bernard Williams and Thomas Nagel",
+"src": "1976",
+"w": "Moral luck",
+"idea": "Two drivers check their phones. One gets home. The other hits someone. They made the same choice, yet we judge them very differently, and so does the law.",
+"life": "A near miss is the same mistake as the accident. It's just cheaper to learn from.",
+"push": "Perhaps we should judge both the same and admit that only the damage differs.",
+"ask": "Which of your near misses did you treat as proof that you were fine?"
+},
+{
+"t": "The drowning child",
+"who": "Peter Singer",
+"src": "Famine, Affluence, and Morality, 1972",
+"w": "Famine, Affluence, and Morality",
+"idea": "You'd ruin your shoes to save a child from a pond. Singer asks why distance should change that, when the same money could save a child far away.",
+"life": "You don't have to settle the whole argument to pick one cause and give monthly.",
+"push": "Taken all the way, it asks for nearly everything you have, which few people think morality can demand.",
+"ask": "How far away does someone have to be before you feel off the hook?"
+},
+{
+"t": "Slow down to see",
+"who": "Iris Murdoch",
+"src": "The Sovereignty of Good, 1970",
+"w": "The Sovereignty of Good",
+"idea": "Murdoch describes a woman who finds her daughter-in-law common, then looks again, patiently, and finds her fresh and lively. Nothing outside changed. Seeing someone fairly is itself moral work.",
+"life": "Think of the coworker who annoys you, and look for one true good thing about them.",
+"push": "Looking kindly can become looking away, if the first impression was right.",
+"ask": "Who deserves a second look from you?"
+},
+{
+"t": "Buridan's donkey",
+"who": "Named for Jean Buridan",
+"src": "14th century debate",
+"w": "Buridan's ass",
+"idea": "A hungry donkey stands exactly between two equal piles of hay. With no reason to prefer one, it starves. The joke is on pure reason: sometimes picking matters more than picking well.",
+"life": "If you've compared two drills for an hour, they're both fine. Flip a coin.",
+"push": "Real choices are almost never perfectly equal. Being stuck may mean you're missing information or avoiding a feeling.",
+"ask": "What are you starving over?"
+},
+{
+"t": "Friends of three kinds",
+"who": "Aristotle",
+"src": "Nicomachean Ethics, 4th century BCE",
+"w": "Philia",
+"idea": "Some friendships run on usefulness and some on fun. The rarest kind is between people who admire each other's character and want good things for each other. Those need time and, he said, shared meals.",
+"life": "The trivia team may be the second kind quietly turning into the third.",
+"push": "Most real friendships are a mix, and there's nothing lesser about being useful or fun.",
+"ask": "Which friend makes you better, and do they know it?"
+},
+{
+"t": "Beautifully worn",
+"who": "Japanese aesthetics",
+"src": "traditional",
+"w": "Wabi-sabi",
+"idea": "Wabi-sabi finds beauty in things that are worn, uneven and unfinished. A cracked bowl or weathered wood shows time honestly, and perfection can look a bit dead next to it.",
+"life": "The dent in the workbench is where you learned something.",
+"push": "It's easy to buy as a style, which rather misses it, and some flaws just need fixing.",
+"ask": "What do you own that got better by wearing out?"
+},
+{
+"t": "Ideas have a use",
+"who": "William James",
+"src": "Pragmatism, 1907",
+"w": "Pragmatism",
+"idea": "To see what a belief means, ask what difference it would make if it were true. If two sides of an argument lead to the same actions, James said, the dispute is idle.",
+"life": "In a stuck meeting, ask what each side would do differently on Monday.",
+"push": "A belief can be useful and still false, and we usually care about the difference.",
+"ask": "Which argument in your life changes nothing either way?"
+},
+{
+"t": "Begin again",
+"who": "Hannah Arendt",
+"src": "The Human Condition, 1958",
+"w": "The Human Condition (Arendt book)",
+"idea": "Arendt thought the most human ability was starting something new. Actions can't be undone and can't be predicted, so we also need two tools: forgiving, for the past, and promising, for the future.",
+"life": "A new year is just a date. Promising someone something makes it a beginning.",
+"push": "Some acts may be beyond forgiving, and she thought so too.",
+"ask": "What would you start if you could forgive the last attempt?"
+}
+],
+"words": [
+{
+"w": "equanimity",
+"say": "ee-kwuh-NIM-ih-tee",
+"pos": "noun",
+"def": "Staying calm and even when things are hard.",
+"ex": "She took the bad news with equanimity and asked what came next."
+},
+{
+"w": "tacit",
+"say": "TASS-it",
+"pos": "adjective",
+"def": "Understood without being said.",
+"ex": "We had a tacit agreement never to bring up the 2023 fantasy draft."
+},
+{
+"w": "salient",
+"say": "SAY-lee-unt",
+"pos": "adjective",
+"def": "Most noticeable or important.",
+"ex": "The salient point is that the fault only happens when the door opens."
+},
+{
+"w": "pragmatic",
+"say": "prag-MAT-ik",
+"pos": "adjective",
+"def": "Focused on what works rather than on theory.",
+"ex": "The pragmatic fix is a $4 bracket."
+},
+{
+"w": "candor",
+"say": "KAN-der",
+"pos": "noun",
+"def": "Open honesty.",
+"ex": "I appreciated his candor about why the project slipped."
+},
+{
+"w": "ubiquitous",
+"say": "yoo-BIK-wih-tus",
+"pos": "adjective",
+"def": "Seeming to be everywhere.",
+"ex": "Ten years ago they were rare, and now they're ubiquitous."
+},
+{
+"w": "nuance",
+"say": "NOO-ahnss",
+"pos": "noun",
+"def": "A small but meaningful difference.",
+"ex": "The summary was accurate but lost the nuance."
+},
+{
+"w": "corroborate",
+"say": "kuh-ROB-uh-rayt",
+"pos": "verb",
+"def": "To back up with more evidence.",
+"ex": "The sensor log corroborates what the operator told us."
+},
+{
+"w": "ephemeral",
+"say": "ih-FEM-er-ul",
+"pos": "adjective",
+"def": "Lasting only a short time.",
+"ex": "Fall color up north is ephemeral, so go this weekend."
+},
+{
+"w": "conflate",
+"say": "kun-FLAYT",
+"pos": "verb",
+"def": "To treat two different things as one.",
+"ex": "Don't conflate being busy with making progress."
+},
+{
+"w": "tenuous",
+"say": "TEN-yoo-us",
+"pos": "adjective",
+"def": "Weak or thin, barely holding.",
+"ex": "The link between the two failures is tenuous."
+},
+{
+"w": "galvanize",
+"say": "GAL-vuh-nize",
+"pos": "verb",
+"def": "To push people into action.",
+"ex": "One near miss galvanized the whole crew."
+},
+{
+"w": "prescient",
+"say": "PRESH-unt",
+"pos": "adjective",
+"def": "Seeming to know what will happen.",
+"ex": "Her warning about the supplier was prescient."
+},
+{
+"w": "ambivalent",
+"say": "am-BIV-uh-lunt",
+"pos": "adjective",
+"def": "Having mixed feelings, pulled both ways.",
+"ex": "I'm ambivalent about moving. I love the area and hate the price."
+},
+{
+"w": "mitigate",
+"say": "MIT-ih-gayt",
+"pos": "verb",
+"def": "To make something less severe.",
+"ex": "We can't remove the risk, but we can mitigate it."
+},
+{
+"w": "lucid",
+"say": "LOO-sid",
+"pos": "adjective",
+"def": "Clear and easy to follow.",
+"ex": "He gave a lucid explanation in under two minutes."
+},
+{
+"w": "capricious",
+"say": "kuh-PRISH-us",
+"pos": "adjective",
+"def": "Changing suddenly for no clear reason.",
+"ex": "March weather in Minnesota is capricious."
+},
+{
+"w": "succinct",
+"say": "suk-SINKT",
+"pos": "adjective",
+"def": "Short and clear.",
+"ex": "Her update was succinct: done, tested, shipped."
+},
+{
+"w": "empirical",
+"say": "em-PEER-ih-kul",
+"pos": "adjective",
+"def": "Based on what's observed, not on theory.",
+"ex": "Let's stop guessing and get some empirical data."
+},
+{
+"w": "intrinsic",
+"say": "in-TRIN-zik",
+"pos": "adjective",
+"def": "Belonging to a thing by its nature.",
+"ex": "The work had intrinsic rewards beyond the pay."
+},
+{
+"w": "reticent",
+"say": "RET-ih-sunt",
+"pos": "adjective",
+"def": "Unwilling to say much.",
+"ex": "He was reticent about his reasons for leaving."
+},
+{
+"w": "juxtapose",
+"say": "JUK-stuh-pohz",
+"pos": "verb",
+"def": "To place side by side for contrast.",
+"ex": "The slide juxtaposes last year's downtime with this year's."
+},
+{
+"w": "cogent",
+"say": "KOH-junt",
+"pos": "adjective",
+"def": "Clear, logical and convincing.",
+"ex": "She made a cogent case for dropping the weekend shift."
+},
+{
+"w": "anomaly",
+"say": "uh-NOM-uh-lee",
+"pos": "noun",
+"def": "Something that doesn't fit the pattern.",
+"ex": "Tuesday's number is an anomaly, not a trend."
+},
+{
+"w": "diligent",
+"say": "DIL-ih-junt",
+"pos": "adjective",
+"def": "Careful and steady in effort.",
+"ex": "A diligent hour beats a distracted afternoon."
+},
+{
+"w": "arbitrary",
+"say": "AR-bih-trair-ee",
+"pos": "adjective",
+"def": "Chosen without a real reason.",
+"ex": "The deadline is arbitrary, so let's move it."
+},
+{
+"w": "visceral",
+"say": "VISS-er-ul",
+"pos": "adjective",
+"def": "Felt in the gut, not reasoned out.",
+"ex": "I had a visceral reaction to that opening riff."
+},
+{
+"w": "magnanimous",
+"say": "mag-NAN-ih-mus",
+"pos": "adjective",
+"def": "Generous and big-hearted, especially after winning.",
+"ex": "They were magnanimous about beating us by one point."
+},
+{
+"w": "precedent",
+"say": "PRESS-ih-dent",
+"pos": "noun",
+"def": "An earlier case that guides later ones.",
+"ex": "If we allow it once, we set a precedent."
+},
+{
+"w": "elusive",
+"say": "ih-LOO-siv",
+"pos": "adjective",
+"def": "Hard to find, catch or pin down.",
+"ex": "The cause of the fault stayed elusive for weeks."
+},
+{
+"w": "fastidious",
+"say": "fa-STID-ee-us",
+"pos": "adjective",
+"def": "Very careful about details, sometimes too careful.",
+"ex": "He's fastidious about cleaning his records."
+},
+{
+"w": "exacerbate",
+"say": "ig-ZASS-er-bayt",
+"pos": "verb",
+"def": "To make a bad thing worse.",
+"ex": "Cranking the speed only exacerbated the jam."
+},
+{
+"w": "innate",
+"say": "ih-NAYT",
+"pos": "adjective",
+"def": "Present from birth.",
+"ex": "Is a sense of rhythm innate or learned?"
+},
+{
+"w": "ostensible",
+"say": "ah-STEN-suh-bul",
+"pos": "adjective",
+"def": "Seeming to be true, but maybe not the real reason.",
+"ex": "The ostensible purpose was training, but it was mostly lunch."
+},
+{
+"w": "resilient",
+"say": "rih-ZIL-yunt",
+"pos": "adjective",
+"def": "Able to recover from trouble.",
+"ex": "A resilient process survives one bad day."
+},
+{
+"w": "superfluous",
+"say": "soo-PER-floo-us",
+"pos": "adjective",
+"def": "More than what's needed.",
+"ex": "Half of these slides are superfluous."
+},
+{
+"w": "discern",
+"say": "dih-SERN",
+"pos": "verb",
+"def": "To notice or tell apart with effort.",
+"ex": "I could just discern a cabin through the snow."
+},
+{
+"w": "stoic",
+"say": "STOH-ik",
+"pos": "adjective",
+"def": "Enduring hardship without complaint.",
+"ex": "Grandpa was stoic about the cold and vocal about the coffee."
+},
+{
+"w": "serendipity",
+"say": "sair-en-DIP-ih-tee",
+"pos": "noun",
+"def": "A lucky find you weren't looking for.",
+"ex": "We found the best lake by pure serendipity."
+},
+{
+"w": "cursory",
+"say": "KER-suh-ree",
+"pos": "adjective",
+"def": "Quick and not thorough.",
+"ex": "A cursory look missed the hairline crack."
+},
+{
+"w": "poignant",
+"say": "POYN-yunt",
+"pos": "adjective",
+"def": "Touching in a sad or tender way.",
+"ex": "His last day was poignant, with a full break room and no speeches."
+},
+{
+"w": "dogmatic",
+"say": "dawg-MAT-ik",
+"pos": "adjective",
+"def": "Certain of your view and closed to others.",
+"ex": "He's dogmatic about vinyl sounding better."
+},
+{
+"w": "allude",
+"say": "uh-LOOD",
+"pos": "verb",
+"def": "To refer to something indirectly.",
+"ex": "She alluded to changes without naming them."
+},
+{
+"w": "tenacious",
+"say": "tuh-NAY-shus",
+"pos": "adjective",
+"def": "Holding on firmly, not giving up.",
+"ex": "A tenacious walleye fought all the way to the hole."
+},
+{
+"w": "paradox",
+"say": "PAIR-uh-doks",
+"pos": "noun",
+"def": "Something that seems to contradict itself but may be true.",
+"ex": "It's a paradox that slowing down got us there sooner."
+},
+{
+"w": "affable",
+"say": "AF-uh-bul",
+"pos": "adjective",
+"def": "Friendly and easy to talk to.",
+"ex": "The new hire is affable and already knows everyone."
+}
+],
+"digs": [
+{
+"a": [
+"Compass"
+],
+"c": [
+"I helped sailors long before anyone knew why I worked.",
+"Early versions of me in China used lodestone.",
+"I'm drawn to one direction and never get there.",
+"I don't point at true north, only near it.",
+"My needle is a small magnet."
+],
+"r": "Compasses point toward the magnetic north pole, which slowly moves."
+},
+{
+"a": [
+"Honey"
+],
+"c": [
+"Jars of me have been found in ancient tombs.",
+"Bacteria struggle to live in me because I hold so little water.",
+"I'm made by repeated regurgitation and fanning.",
+"I come in clover, wildflower and buckwheat.",
+"Bears in cartoons can't resist me."
+],
+"r": "Sealed honey can stay edible for a very long time."
+},
+{
+"a": [
+"Lake Superior",
+"Superior"
+],
+"c": [
+"I hold about a tenth of the world's fresh surface water.",
+"I'm young: glaciers finished shaping me around 10,000 years ago.",
+"My storms are famous, and one sank a freighter in November 1975.",
+"Three states and one province share my shore.",
+"Duluth sits at my western tip."
+],
+"r": "It's the largest freshwater lake in the world by surface area."
+},
+{
+"a": [
+"Penicillin"
+],
+"c": [
+"I was noticed because someone left for vacation.",
+"I come from a mold.",
+"Factories raced to make me in bulk before D-Day.",
+"Alexander Fleming spotted me in 1928.",
+"I was the first widely used antibiotic."
+],
+"r": "Fleming shared a 1945 Nobel Prize with Florey and Chain."
+},
+{
+"a": [
+"Velcro"
+],
+"c": [
+"A walk with a dog led to me.",
+"My inventor looked at burrs under a microscope.",
+"My name joins the French words for velvet and hook.",
+"Astronauts use me to keep things from floating off.",
+"Kids' shoes use me instead of laces."
+],
+"r": "Swiss engineer George de Mestral invented it."
+},
+{
+"a": [
+"Moon",
+"The Moon"
+],
+"c": [
+"I'm moving away from you by about an inch and a half a year.",
+"I have quakes, but no weather.",
+"You only ever see about one side of me.",
+"Twelve people have walked on me.",
+"I pull your tides."
+],
+"r": "The last crewed landing was Apollo 17 in 1972."
+},
+{
+"a": [
+"Chess"
+],
+"c": [
+"I came west from India through Persia.",
+"My strongest piece used to be one of my weakest.",
+"A computer beat my world champion in a 1997 match.",
+"I have 64 squares.",
+"I end when a king can't escape."
+],
+"r": "Deep Blue beat Garry Kasparov in 1997."
+},
+{
+"a": [
+"Coffee"
+],
+"c": [
+"Legend says a goatherd noticed my effects on his goats.",
+"I'm a seed that everyone calls a bean.",
+"Kings have tried to ban the houses that served me.",
+"I'm graded, roasted and ground.",
+"You might have me black."
+],
+"r": "The bean is the seed of a fruit called a coffee cherry."
+},
+{
+"a": [
+"Zero",
+"0"
+],
+"c": [
+"The Romans had no numeral for me.",
+"Indian mathematicians gave me rules in the 7th century.",
+"I'm neither positive nor negative.",
+"Divide by me and everything breaks.",
+"I'm how many points you score in a shutout."
+],
+"r": "Brahmagupta wrote rules for calculating with zero in 628."
+},
+{
+"a": [
+"Mississippi River",
+"Mississippi",
+"The Mississippi"
+],
+"c": [
+"You can step across me on rocks where I begin.",
+"I once ran backward for a few hours after an earthquake.",
+"Mark Twain worked on me as a pilot.",
+"I start at Lake Itasca.",
+"I run past Minneapolis, St. Louis and New Orleans."
+],
+"r": "Strong quakes near New Madrid in 1812 made parts of it seem to flow backward."
+},
+{
+"a": [
+"Vinyl record",
+"Record",
+"Vinyl",
+"LP",
+"Records"
+],
+"c": [
+"My sound is a physical shape you could see under a microscope.",
+"The long version of me arrived in 1948.",
+"One continuous groove covers each of my sides.",
+"I spin at 33⅓, 45 or 78.",
+"I have an A side and a B side."
+],
+"r": "Columbia introduced the 12-inch LP in 1948."
+},
+{
+"a": [
+"Mona Lisa",
+"The Mona Lisa"
+],
+"c": [
+"I was stolen in 1911 by a man who had worked in the building.",
+"I'm painted on poplar wood, not canvas.",
+"I'm smaller than most visitors expect.",
+"I live in the Louvre.",
+"People argue about my smile."
+],
+"r": "The theft in 1911 helped make the painting world famous."
+},
+{
+"a": [
+"Glass"
+],
+"c": [
+"I begin as sand.",
+"Lightning can make me.",
+"I'm rigid like a solid but disordered like a liquid inside.",
+"Murano is famous for me.",
+"People in houses of me shouldn't throw stones."
+],
+"r": "Lightning striking sand can form tubes called fulgurites."
+},
+{
+"a": [
+"Marathon"
+],
+"c": [
+"My distance was once stretched for the convenience of a royal family.",
+"I'm named after a battle.",
+"The legend behind me ends with a messenger collapsing.",
+"I'm 26.2 miles.",
+"Boston hosts a famous one each April."
+],
+"r": "The 1908 London Olympics set the 26.2-mile distance that became standard."
+},
+{
+"a": [
+"Titanium"
+],
+"c": [
+"I'm named for giants from Greek myth.",
+"I'm as strong as many steels at a bit over half the weight.",
+"My oxide makes paint and sunscreen white.",
+"Surgeons like me because the body tolerates me.",
+"My symbol is Ti."
+],
+"r": "Bone can bond directly to titanium implants."
+},
+{
+"a": [
+"Morse code"
+],
+"c": [
+"I was built around how often letters are used.",
+"My shortest letter is E.",
+"I'm sent as short and long signals.",
+"SOS is easy to send in me.",
+"I'm all dots and dashes."
+],
+"r": "SOS was chosen because it's simple to send, not as an abbreviation."
+},
+{
+"a": [
+"Snowflake",
+"Snow crystal"
+],
+"c": [
+"A Vermont farmer spent his life photographing me.",
+"I start on a speck of dust.",
+"Temperature and humidity decide my shape.",
+"I nearly always have six sides or arms.",
+"People say no two of me are alike."
+],
+"r": "Wilson Bentley photographed more than 5,000 of them."
+},
+{
+"a": [
+"Bicycle",
+"Bike"
+],
+"c": [
+"Gyroscopes explain less of my balance than people think.",
+"One early version of me was called a boneshaker.",
+"Two brothers from Ohio sold me before they built something famous.",
+"I'm among the most efficient ways for a person to travel.",
+"I have two wheels and pedals."
+],
+"r": "The Wright brothers ran a bicycle shop in Dayton."
+},
+{
+"a": [
+"Magna Carta"
+],
+"c": [
+"The pope cancelled me within weeks.",
+"I mention fish traps on the Thames.",
+"I was agreed in a meadow called Runnymede.",
+"King John sealed me in 1215.",
+"I said that even a king is under the law."
+],
+"r": "Three of its clauses are usually said to remain law in England."
+},
+{
+"a": [
+"Octopus"
+],
+"c": [
+"I have three hearts and blue blood.",
+"Most of my neurons aren't in my head.",
+"I can squeeze through any gap wider than my beak.",
+"I change color in an instant.",
+"I have eight arms."
+],
+"r": "About two thirds of its neurons are in its arms."
+},
+{
+"a": [
+"Rosetta Stone"
+],
+"c": [
+"French soldiers found me while working on a fort.",
+"I say the same thing in three scripts.",
+"My text is a dull decree about a king and his temples.",
+"I'm in the British Museum.",
+"I helped people read hieroglyphs."
+],
+"r": "Champollion announced his breakthrough in 1822."
+},
+{
+"a": [
+"Duct tape",
+"Duck tape"
+],
+"c": [
+"A worried mother wrote to a president about me.",
+"I was made to seal ammunition cases.",
+"I helped save the crew of Apollo 13.",
+"I tear easily by hand but hold tightly.",
+"I'm silver, sticky and fix nearly anything."
+],
+"r": "Vesta Stoudt wrote to President Roosevelt with the idea in 1943."
+},
+{
+"a": [
+"Aurora borealis",
+"Northern lights",
+"Aurora",
+"The northern lights"
+],
+"c": [
+"My green comes from oxygen.",
+"I'm strongest when the Sun is stormy.",
+"Galileo's circle gave me a name that joins dawn and the north wind.",
+"I have a southern twin.",
+"People drive to dark northern skies to see me."
+],
+"r": "Green light from oxygen usually forms about 60 to 100 miles up."
+},
+{
+"a": [
+"Pencil"
+],
+"c": [
+"I hold no trace of the metal I'm named for.",
+"A great deposit in England's Lake District made me possible.",
+"Henry David Thoreau's family made me.",
+"I'm graded by hardness, such as HB or 2B.",
+"You need to sharpen me."
+],
+"r": "Pencil \"lead\" is graphite and clay."
+},
+{
+"a": [
+"Everest",
+"Mount Everest"
+],
+"c": [
+"I grow a tiny bit most years.",
+"There are sea fossils near my top.",
+"I'm named for a surveyor who objected to the honor.",
+"Hillary and Norgay stood on me in 1953.",
+"I'm the highest point above sea level."
+],
+"r": "The summit is made of limestone that formed under an ancient ocean."
+},
+{
+"a": [
+"Wright Flyer",
+"Kitty Hawk Flyer"
+],
+"c": [
+"My first trip was shorter than a jumbo jet's wingspan.",
+"My engine was built by a bicycle shop mechanic.",
+"A coin toss helped decide who'd ride me first.",
+"I flew four times on one December day, then a gust wrecked me.",
+"Orville and Wilbur built me."
+],
+"r": "The first flight on December 17, 1903 covered 120 feet."
+},
+{
+"a": [
+"Sourdough"
+],
+"c": [
+"I'm kept alive in a jar and fed.",
+"Wild yeast does my work.",
+"Gold rush miners were nicknamed after me.",
+"San Francisco is proud of me.",
+"I'm a tangy bread."
+],
+"r": "The starter holds wild yeast and lactic acid bacteria, which give the sour taste."
+},
+{
+"a": [
+"GPS",
+"Global Positioning System"
+],
+"c": [
+"I need Einstein to be right.",
+"I was built for the military and then opened to everyone.",
+"I work by comparing very exact clocks.",
+"I need at least four satellites for a good fix.",
+"I say \"recalculating.\""
+],
+"r": "Without relativity corrections, errors would grow by miles each day."
+},
+{
+"a": [
+"Stonehenge"
+],
+"c": [
+"Some of my stones came from Wales.",
+"One of my stones appears to have come all the way from Scotland.",
+"I line up with the solstices.",
+"Nobody knows exactly why I was built.",
+"I'm a ring of huge stones in England."
+],
+"r": "A 2024 study traced the Altar Stone to northeast Scotland."
+},
+{
+"a": [
+"Post-it Note",
+"Post it",
+"Sticky note",
+"Post-it"
+],
+"c": [
+"My glue was a failure looking for a job.",
+"A choir singer wanted bookmarks that wouldn't fall out.",
+"I was born at a Minnesota company.",
+"I'm usually yellow.",
+"You stick me on your monitor."
+],
+"r": "3M's Spencer Silver made the weak adhesive, and Art Fry found the use."
+},
+{
+"a": [
+"Platypus"
+],
+"c": [
+"The first scientists to see me suspected a prank.",
+"I hunt with electric sensing in my bill.",
+"The males have venomous spurs.",
+"I'm a mammal that lays eggs.",
+"I look like a duck crossed with a beaver."
+],
+"r": "It's one of only five living species of egg-laying mammals."
+},
+{
+"a": [
+"Piano"
+],
+"c": [
+"My full name means \"soft and loud.\"",
+"My inventor worked for the Medici.",
+"I hold tons of string tension.",
+"I'm a string instrument that you hit with hammers.",
+"I have 88 keys."
+],
+"r": "Bartolomeo Cristofori built the first ones around 1700."
+},
+{
+"a": [
+"Hoover Dam"
+],
+"c": [
+"I was built during the Depression, ahead of schedule.",
+"My concrete was cooled by pipes of chilled water.",
+"I straddle two time zones for part of the year.",
+"I hold back Lake Mead.",
+"I'm on the Colorado River near Las Vegas."
+],
+"r": "Nevada and Arizona are an hour apart in winter because Arizona skips daylight saving time."
+},
+{
+"a": [
+"Dinosaur",
+"Dinosaurs"
+],
+"c": [
+"My name was coined in 1842.",
+"Technically, I'm still at your bird feeder.",
+"My name means \"terrible lizard.\"",
+"An asteroid ended most of my kind.",
+"T. rex was one."
+],
+"r": "Birds are living dinosaurs. Richard Owen coined the name."
+},
+{
+"a": [
+"Champagne"
+],
+"c": [
+"My bubbles were once seen as a flaw.",
+"I can only legally come from one region of France in most of the world.",
+"A monk is often wrongly given credit for inventing me.",
+"My cork can leave at around 50 miles per hour.",
+"I'm poured on New Year's Eve."
+],
+"r": "Dom Pérignon actually worked to keep bubbles out."
+},
+{
+"a": [
+"Bluetooth"
+],
+"c": [
+"I'm named after a Viking-age king.",
+"My logo joins two runes.",
+"I hop between channels many times a second.",
+"I make you \"pair\" things.",
+"I connect your headphones without a wire."
+],
+"r": "King Harald \"Bluetooth\" Gormsson united Danish tribes in the 10th century."
+},
+{
+"a": [
+"Potato",
+"Potatoes"
+],
+"c": [
+"I was first farmed high in the Andes.",
+"My failure in the 1840s changed Ireland and America.",
+"I was the first vegetable grown in space.",
+"I'm a tuber.",
+"I become fries."
+],
+"r": "NASA and the University of Wisconsin grew potatoes on the shuttle in 1995."
+},
+{
+"a": [
+"Hourglass",
+"Sand timer"
+],
+"c": [
+"I never made a sound, unlike my rivals.",
+"Ships used me to time their watches.",
+"My flow barely changes as I empty, which surprises people.",
+"I'm turned over to start again.",
+"Sand runs through my narrow waist."
+],
+"r": "Unlike water, sand flows at a nearly constant rate whatever its depth."
+},
+{
+"a": [
+"Golden Gate Bridge",
+"The Golden Gate Bridge"
+],
+"c": [
+"The Navy wanted me painted black and yellow.",
+"A net under me saved 19 workers during construction.",
+"My color is called International Orange.",
+"I opened in 1937.",
+"I cross the entrance to San Francisco Bay."
+],
+"r": "The saved workers called themselves the Halfway to Hell Club."
+},
+{
+"a": [
+"Stoicism",
+"The Stoics",
+"Stoic philosophy"
+],
+"c": [
+"I began with a shipwrecked merchant.",
+"I'm named after a painted porch.",
+"One of my teachers had been enslaved, and another ruled an empire.",
+"I sort things into what you control and what you don't.",
+"My name now means enduring without complaint."
+],
+"r": "Zeno of Citium taught at the Stoa Poikile in Athens."
+},
+{
+"a": [
+"Jazz"
+],
+"c": [
+"A group called the Original Dixieland band put out my first record in 1917.",
+"I grew from blues, ragtime and brass bands.",
+"New Orleans raised me.",
+"I'm famous for improvising.",
+"Miles Davis and Louis Armstrong played me."
+],
+"r": "Steely Dan borrowed heavily from its harmony."
+},
+{
+"a": [
+"Salt"
+],
+"c": [
+"Roman soldiers are linked to me through the word \"salary.\"",
+"Gandhi marched to the sea to make me.",
+"I'm the only rock most people eat.",
+"I keep winter roads from icing.",
+"I sit next to pepper."
+],
+"r": "Gandhi's 1930 march protested Britain's tax and monopoly on salt."
+},
+{
+"a": [
+"Submarine"
+],
+"c": [
+"An early version of me was rowed under the Thames.",
+"One of me was called Turtle.",
+"Jules Verne imagined a famous one.",
+"I sink on purpose by letting water in.",
+"The Beatles sang about a yellow one."
+],
+"r": "Cornelis Drebbel demonstrated one in London around 1620."
+}
+],
+"events": [
+[
+-776,
+"Traditional date of the first ancient Olympics"
+],
+[
+-399,
+"Socrates is put to death in Athens"
+],
+[
+-221,
+"China is unified under its first emperor"
+],
+[
+-44,
+"Julius Caesar is assassinated"
+],
+[
+79,
+"Vesuvius buries Pompeii"
+],
+[
+476,
+"The last western Roman emperor is deposed"
+],
+[
+1066,
+"The Normans conquer England"
+],
+[
+1088,
+"Traditional founding of the University of Bologna"
+],
+[
+1215,
+"King John agrees to Magna Carta"
+],
+[
+1271,
+"Marco Polo sets out for Asia"
+],
+[
+1347,
+"The Black Death reaches Europe"
+],
+[
+1431,
+"Joan of Arc is executed"
+],
+[
+1453,
+"Constantinople falls to the Ottomans"
+],
+[
+1492,
+"Columbus reaches the Americas"
+],
+[
+1517,
+"Luther posts his 95 Theses"
+],
+[
+1522,
+"Magellan's expedition completes the first trip around the world"
+],
+[
+1564,
+"Shakespeare is born"
+],
+[
+1610,
+"Galileo reports moons around Jupiter"
+],
+[
+1620,
+"The Mayflower reaches Massachusetts"
+],
+[
+1666,
+"The Great Fire of London"
+],
+[
+1687,
+"Newton publishes the Principia"
+],
+[
+1769,
+"James Watt patents his improved steam engine"
+],
+[
+1776,
+"The Declaration of Independence is signed"
+],
+[
+1783,
+"The first crewed hot-air balloon flight"
+],
+[
+1789,
+"The Bastille is stormed"
+],
+[
+1803,
+"The Louisiana Purchase"
+],
+[
+1815,
+"Napoleon is defeated at Waterloo"
+],
+[
+1825,
+"The Erie Canal opens"
+],
+[
+1837,
+"Victoria becomes queen"
+],
+[
+1848,
+"Gold is found in California"
+],
+[
+1858,
+"Minnesota becomes a state"
+],
+[
+1865,
+"The Civil War ends"
+],
+[
+1869,
+"The transcontinental railroad is completed"
+],
+[
+1876,
+"Bell patents the telephone"
+],
+[
+1883,
+"The Brooklyn Bridge opens"
+],
+[
+1889,
+"The Eiffel Tower opens"
+],
+[
+1896,
+"The first modern Olympics"
+],
+[
+1903,
+"The Wright brothers fly"
+],
+[
+1908,
+"Ford introduces the Model T"
+],
+[
+1912,
+"The Titanic sinks"
+],
+[
+1914,
+"The Panama Canal opens"
+],
+[
+1920,
+"The 19th Amendment gives US women the vote"
+],
+[
+1927,
+"Lindbergh flies solo across the Atlantic"
+],
+[
+1931,
+"The Empire State Building opens"
+],
+[
+1935,
+"Social Security becomes law"
+],
+[
+1940,
+"The first Tacoma Narrows Bridge collapses"
+],
+[
+1945,
+"World War II ends"
+],
+[
+1947,
+"Chuck Yeager breaks the sound barrier"
+],
+[
+1953,
+"Hillary and Norgay summit Everest"
+],
+[
+1955,
+"The polio vaccine is declared effective"
+],
+[
+1957,
+"Sputnik reaches orbit"
+],
+[
+1961,
+"Yuri Gagarin becomes the first person in space"
+],
+[
+1964,
+"The Beatles first play The Ed Sullivan Show"
+],
+[
+1969,
+"Apollo 11 lands on the Moon"
+],
+[
+1971,
+"The first email is sent between two computers"
+],
+[
+1975,
+"The Edmund Fitzgerald sinks"
+],
+[
+1977,
+"Steely Dan releases Aja"
+],
+[
+1980,
+"Mount St. Helens erupts"
+],
+[
+1982,
+"The first CD player goes on sale"
+],
+[
+1986,
+"The Challenger disaster"
+],
+[
+1989,
+"The Berlin Wall opens"
+],
+[
+1990,
+"The Hubble Space Telescope launches"
+],
+[
+1994,
+"The Channel Tunnel opens"
+],
+[
+1997,
+"Deep Blue beats Kasparov in a match"
+],
+[
+2001,
+"Wikipedia launches"
+],
+[
+2004,
+"Facebook launches"
+],
+[
+2007,
+"The first iPhone goes on sale"
+],
+[
+2012,
+"The Curiosity rover lands on Mars"
+],
+[
+2015,
+"New Horizons flies past Pluto"
+],
+[
+2020,
+"SpaceX first carries NASA astronauts to orbit"
+],
+[
+2021,
+"The James Webb Space Telescope launches"
+]
+]
+}

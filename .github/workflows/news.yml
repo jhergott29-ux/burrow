@@ -10,6 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: python3 _titles.py
       - run: python3 news.py
       - run: |
           git config user.name "burrow-bot"
